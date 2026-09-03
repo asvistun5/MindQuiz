@@ -1,0 +1,83 @@
+{% extends "base_admin.html" %}
+
+{% block title %}
+{{ quiz.name }}
+{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('host_app.static', filename='css/static.css') }}">
+{% endblock %}
+
+{% block name_page %}
+    Попередній перегляд
+{% endblock %}
+
+{% block content %}
+    <div class="info-quiz">
+        {% if quiz.public_id_img != None %}
+            <img src="{{ quiz.image }}" class="ImgQuiz">
+        {% else %}
+            <img src="{{ url_for('library_app.static', filename=quiz.image) }}" class="ImgQuiz">
+        {% endif %}
+        <div class="text">
+            <div class="text-info">
+                <h1>Назва: {{ quiz.name }}</h1>
+                <p class="description">Опис: {{ quiz.description }}</p>
+            </div>
+            <div>
+                <h2>Кількість запитань: {{ quiz.count_questions }}</h2>
+                <h2>Автор: {{ quiz.user.surname }} {{ quiz.user.name }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="buttons">
+        <form method="post">
+            <div>
+                <label for="choice">Оберіть клас або курс:</label>
+                <select id="choice" class="group_choice" name="group_class" required>
+                    <option value="" disabled selected>Клас</option>
+                    {% for clsr in user.classes %}
+                        <option value="{{ clsr.id }}">{{ clsr.number }}-{{ clsr.char }}</option>
+                    {% endfor %}
+                    {% for course in user.courses %}
+                        <option value="{{ course.classroom.id }} {{ course.id }}">{{ course.classroom.number }}-{{ course.classroom.char }} ({{ course.name }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button id="submit-btn" type="submit" name="btn" value="host" class="submit">Задати на виконання</button>
+        </form>
+    </div>
+    
+    <div class="questions">
+        {% for question in quiz.questions %}
+            <hr>
+            <div class="question">
+                {% if question.image %}
+                    {% if question.public_id_img != None %}
+                        <img src="{{ question.image }}" alt="">
+                    {% else %}
+                        <img src="{{ url_for('library_app.static', filename= 'images/' + question.image) }}">
+                    {% endif %}
+                {% endif %}
+                <h2>Запитання {{ loop.index }}: {{ question.name }}</h2>
+                {% if question.type != 'enter answer' %}
+                    <h2>Варіанти відповіді:</h2>
+                    <div class="answers">
+                        <div class="answer">
+                            <p>{{ question.variant_1 }}</p>
+                        </div>
+                        <div class="answer">
+                            <p>{{ question.variant_2 }}</p>
+                        </div>
+                        <div class="answer">
+                            <p>{{ question.variant_3 }}</p>
+                        </div>
+                        <div class="answer">
+                            <p>{{ question.variant_4 }}</p>
+                        </div>  
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

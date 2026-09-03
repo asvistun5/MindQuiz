@@ -1,0 +1,64 @@
+{% extends 'base_admin.html' %}
+
+{% block title %}
+    Головна
+{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('admin_app.static', filename= 'css/admin.css') }}">
+{% endblock %}
+
+{% block name_page %}
+    Головна
+{% endblock %}
+
+{% block content %}
+<div class="search">
+    <img src="{{ url_for('admin_app.static', filename= 'images/icon.svg') }}">
+    <h2>
+        Яка тема вам потрібна?
+    </h2>
+    <form class="search-line ripple" id="searchForm" method="POST">
+        <img src="{{ url_for('admin_app.static', filename= 'images/search.svg') }}">
+        <input type="text" id="searchInput" name="search" placeholder="Знайдіть тему або створіть з ШІ..." autocomplete="off">
+        <button type="submit">
+            <img src="{{ url_for('admin_app.static', filename= 'images/send.svg') }}">
+        </button>
+    </form>  
+</div>
+<div class="active-quizes">
+    <h2>Популярні вікторини</h2>
+    <div class="quizes">
+        {% for quiz in quizes %}    
+            <a href="/host/{{ quiz.id }}" class="quiz">
+                {% if quiz.public_id_img != None %}
+                    <img src="{{ quiz.image }}" alt="">
+                {% else %}
+                    <img src="{{ url_for('library_app.static', filename= quiz.image) }}" alt="">
+                {% endif %}
+                <h3>{{ quiz.name[:24] + "..." if quiz.name|length > 22 else quiz.name }}</h3>
+                <p class="quiz-description">{{ quiz.description }}</p>
+                <hr>
+                <p>{{ quiz.count_questions }} запитань</p>
+                <p>Автор: {{ quiz.user.surname }} {{ quiz.user.name }}</p>
+            </a>
+        {% endfor %}
+    </div>
+    <div class="pagination-controls">
+        {% if pagination.has_prev %}
+            <a href="{{ url_for('admin_app.render_admin_page', page=pagination.prev_num) }}" class="btn-page">« Назад</a>
+        {% endif %}
+
+        <span class="current-page">Сторінка {{ pagination.page }} з {{ pagination.pages }}</span>
+
+        {% if pagination.has_next %}
+            <a href="{{ url_for('admin_app.render_admin_page', page=pagination.next_num) }}" class="btn-page">Вперед »</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('admin_app.static', filename= 'js/description.js') }}"></script>
+    <script src="{{ url_for('admin_app.static', filename= 'js/search.js') }}"></script>
+{% endblock %}

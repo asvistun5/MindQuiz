@@ -1,0 +1,41 @@
+{% extends 'base.html' %} {% block title %} Головна {% endblock %} {% block head %}
+<link rel="stylesheet" href="{{ url_for('home_app.static', filename= 'css/home.css') }}" />
+{% endblock %} {% block content %}
+<div class="welcome">
+    <p class="welcome-text"><span>Новий освітницький комплекс</span></p>
+    <div class="line"></div>
+    <h2 class="welcome-information">
+        <span id="name">MindQuiz</span> — твій зручний помічник у навчанні та роботі,<br />
+        це платформа для <a href="/create-quiz/">створення</a>,
+        <a href="/execution/">проходження</a> <br />
+        та <a>аналізу </a>вікторин
+    </h2>
+</div>
+<br />
+<div class="block-quizes">
+    <h2>Популярні вікторини</h2>
+    <div class="quizes">
+        <button class="scroll-btn scroll-left-btn" style="display: none"></button>
+        <div>
+            {% for quiz in quizes %}
+            <a href="/host/{{ quiz.id }}" class="quiz">
+                {% if quiz.public_id_img != None %}
+                <img src="{{ quiz.image }}" alt="" />
+                {% else %}
+                <img src="{{ url_for('library_app.static', filename= quiz.image) }}" alt="" />
+                {% endif %}
+                <h3>{{ quiz.name[:17] + "..." if quiz.name|length > 20 else quiz.name }}</h3>
+                <h4>Aвтор: {{ quiz.user.surname }} {{ quiz.user.name }}</h4>
+                <p class="description">Опис: {{ quiz.description }}</p>
+                <div></div>
+                <p>{{ quiz.count_questions }} запитань</p>
+                <div></div>
+                <p>{{ quiz.codes|length }} проходжень</p>
+            </a>
+            {% endfor %}
+        </div>
+        <button class="scroll-btn scroll-right-btn" style="display: none"></button>
+    </div>
+</div>
+<script src="{{ url_for('home_app.static', filename='js/scroll.js') }}"></script>
+{% endblock %}
