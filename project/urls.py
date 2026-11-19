@@ -83,6 +83,12 @@ library_app.library_app.add_url_rule(
     methods= ["POST"]
 )
 
+library_app.library_app.add_url_rule(
+    rule= '/import-quiz/<int:quiz_id>/',
+    view_func= library_app.import_quiz_questions,
+    methods= ["POST"]
+)
+
 project.register_blueprint(blueprint= library_app.library_app)
 
 execution_app.execution_app.add_url_rule(

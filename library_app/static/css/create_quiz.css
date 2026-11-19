@@ -34,10 +34,9 @@ header a {
     align-items: center;
     justify-content: center;
     background-color: #454545;
-    width: 38px;
-    height: 38px;
-    border: 1px solid white;
-    border-radius: 5px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
 }
 
 header a img {
@@ -315,12 +314,13 @@ form {
 
 .search-line{
     width: 100%;
-    height: 35px;
+    min-height: 42px;
     background-color: white;
-    border-radius: 10px;
+    border-radius: 14px;
     display: flex;
     align-items: center;
-    padding: 5px;
+    padding: 0 12px;
+    gap: 12px;
 }
 
 .search-line img{
@@ -340,6 +340,45 @@ form {
     border: none;
     background: none;
     cursor: pointer;
+}
+
+.quiz-search-results{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.quiz-search-item{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px;
+    color: white;
+    background: #252525;
+    border-radius: 8px;
+}
+
+.quiz-search-item h3,
+.quiz-search-item p{
+    margin: 4px 0;
+}
+
+.quiz-search-item button{
+    flex-shrink: 0;
+    padding: 10px 14px;
+    color: white;
+    background: #7b3fc9;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.quiz-search-item button:disabled{
+    opacity: 0.65;
+    cursor: wait;
 }
 
 .choose-question{
@@ -374,7 +413,7 @@ form {
     cursor: pointer;
     background-color: transparent;
     transition: background-color 0.2s ease;
-    border-radius: 5px;
+    border-radius: 12px;
 }
 .type-request:hover {
     background-color: #464646;
@@ -383,11 +422,10 @@ form {
 .type-request img{
     height: 100%;
     background-color: #9C47FF;
-    padding: 2px;
-    border-radius: 5px;
+    padding: 4px;
+    border-radius: 8px;
 
 }
-
 
 .enter-answer-div{
     width: 95%;
@@ -428,7 +466,16 @@ form {
     width: 100%;
     display: flex;
     justify-content: flex-end;
-    
+    gap: 10px;
+}
+
+.div-button-save select {
+    font-size: 15px;
+    color: white;
+    background-color: #4b4b4b;
+    border: none;
+    border-radius: 9px;
+    padding: 0 10px;
 }
 
 textarea:focus, input:focus{

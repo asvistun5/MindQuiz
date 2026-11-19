@@ -2,7 +2,7 @@ import cloudinary
 import cloudinary.uploader
 import time, flask, flask_login, os
 
-from sqlalchemy import desc
+from sqlalchemy import desc, or_
 from project.decorators import login_required, teacher_required
 from .models import Quiz, Question
 from project import DATABASE
@@ -167,7 +167,7 @@ def render_create_quiz():
                 return "Database error", 500
         else:
             type_question = flask.request.form.get('type_question')
-            custom_time = 20.0
+            custom_time = 25.0
             if flask.request.form['time-limit'] == "default":
                 pass
             elif flask.request.form['time-limit'] == "custom1":
@@ -238,16 +238,77 @@ def render_create_quiz():
         edit_question = edit_question
     )
             
+@login_required
+@teacher_required
 def search_in_library():
-    data = flask.request.get_json()
-    search_text = data.get('search', '')
+    data = flask.request.get_json(silent=True) or {}
+    search_text = data.get('search', '').strip()
 
-    quizes = Quiz.query
-
-    quizes = quizes.filter(Quiz.author_id == flask_login.current_user.id)
+    quizes = Quiz.query.filter(
+        Quiz.is_draft.is_(False),
+        (Quiz.is_private.is_(False)) | (Quiz.author_id == flask_login.current_user.id)
+    )
 
     if search_text:
-        quizes = quizes.filter(Quiz.name.ilike(f'%{search_text}%'))
+        pattern = f'%{search_text}%'
+        quizes = quizes.filter(
+            or_(Quiz.name.ilike(pattern), Quiz.description.ilike(pattern))
+        )
 
-    quizes = quizes.all()
-    return flask.jsonify([q.to_dict() for q in quizes])
+    results = []
+    for quiz in quizes.order_by(desc(Quiz.id)).limit(50).all():
+        image = quiz.image or '/images/quizes/default.svg'
+        if not image.startswith(('http://', 'https://')):
+            image = flask.url_for('library_app.static', filename=image)
+        results.append({
+            'id': quiz.id,
+            'name': quiz.name,
+            'description': quiz.description,
+            'count_questions': quiz.count_questions,
+            'image': image,
+            'used_count': len(quiz.codes),
+        })
+    return flask.jsonify(results)
+
+@login_required
+@teacher_required
+def import_quiz_questions(quiz_id):
+    draft = Quiz.query.filter_by(
+        id=flask_login.current_user.draft,
+        author_id=flask_login.current_user.id,
+        is_draft=True
+    ).first()
+    source = Quiz.query.filter(
+        Quiz.id == quiz_id,
+        Quiz.is_draft.is_(False),
+        (Quiz.is_private.is_(False)) | (Quiz.author_id == flask_login.current_user.id)
+    ).first()
+
+    if not draft:
+        return flask.jsonify({'error': 'Draft not found'}), 404
+    if not source:
+        return flask.jsonify({'error': 'Quiz not found'}), 404
+
+    try:
+        questions = Question.query.filter_by(quiz_id=source.id).all()
+        for question in questions:
+            DATABASE.session.add(Question(
+                name=question.name,
+                type=question.type,
+                variant_1=question.variant_1,
+                variant_2=question.variant_2,
+                variant_3=question.variant_3,
+                variant_4=question.variant_4,
+                variant_5=question.variant_5,
+                correct_answer=question.correct_answer,
+                limit_time=question.limit_time,
+                quiz_id=draft.id,
+                image=question.image,
+                public_id_img=None
+            ))
+        draft.count_questions += len(questions)
+        DATABASE.session.commit()
+        return flask.jsonify({'count': len(questions)})
+    except Exception:
+        DATABASE.session.rollback()
+        return flask.jsonify({'error': 'Could not import quiz questions'}), 500

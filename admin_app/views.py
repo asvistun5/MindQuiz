@@ -69,7 +69,7 @@ def generate_quiz():
 
         except Exception:
             if attempt < 2:
-                time.sleep(3)
+                time.sleep(4)
             else:
                 return flask.jsonify({
                     "success": False,

@@ -49,13 +49,14 @@
             {% if not create_question %}
                 <div class = 'create-question'>
                     <h2 class = 'welcome-create-text'>Знайдіть готові вікторини на вашу тему, створені іншими користувачами.</h2>
-                    <div class="search-line">
+                    <form class="search-line" id="createQuizSearchForm">
                         <img src="{{ url_for('admin_app.static', filename= 'images/search.svg') }}">
-                        <input type="text" placeholder="Знайдіть будь-яку тему...">
-                        <button>
+                        <input type="search" id="createQuizSearchInput" placeholder="Знайдіть будь-яку тему...">
+                        <button type="submit">
                             <img src="{{ url_for('admin_app.static', filename= 'images/search_button.svg') }}">
                         </button>
-                    </div>  
+                    </form>
+                    <div id="createQuizSearchResults" class="quiz-search-results" aria-live="polite"></div>
 
                     <h2 class="choose-question">Або виберіть тип запитання, щоб створити запитання</h2>
                     
@@ -324,8 +325,8 @@
                 <div class="div-button-save">
                     <select name="time-limit">
                         <option value="custom1">Швидко - 15с</option>
-                        <option value="default" selected>Середнє - 20с</option>
-                        <option value="custom2">Середнє - 60с</option>
+                        <option value="default" selected>25с</option>
+                        <option value="custom2">60с</option>
                         <option value="custom3">Довго - 80с</option>
                     </select>
                     <button name="button" class = 'button-save' id = 'buttonAnswer' type="submit"  disabled>Створити та зберегти</button>
@@ -374,5 +375,6 @@
         <script src="{{ url_for('library_app.static',filename= 'js/checkCorrect.js') }}"></script>
         <script src="{{ url_for('library_app.static',filename= 'js/uploadImageQ.js') }}"></script>
         <script src="{{ url_for('library_app.static', filename='js/editQuestion.js') }}"></script>
+        <script src="{{ url_for('library_app.static', filename='js/searchCreateQuiz.js') }}"></script>
     </body>
 </html>

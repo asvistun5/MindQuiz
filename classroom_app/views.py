@@ -65,50 +65,56 @@ def render_classroom(id):
 
     if not classroom:
         return flask.redirect("/classrooms/")
+    if classroom.teacher_id != flask_login.current_user.id:
+        return flask.redirect("/admin/", 403)
 
     if flask.request.method == "POST":
-        raw_data = flask.request.form.get("students_bulk", "")
+        names = [line.strip() for line in flask.request.form.get("students_bulk", "").splitlines() if line.strip()]
+        logins = [line.strip() for line in flask.request.form.get("student_login", "").splitlines()]
 
-        lines = [line.strip() for line in raw_data.split("\n") if line.strip()]
+        if not names:
+            errors.append("Введіть хоча б одного учня")
+        elif len(names) != len(logins) or any(not login for login in logins):
+            errors.append("Введіть один логін для кожного учня")
+        else:
+            pending_logins = set()
+            students_to_add = []
+            for index, full_name in enumerate(names):
+                parts = full_name.split()
+                student_login = logins[index]
+                if len(parts) < 2:
+                    errors.append(f"Введіть прізвище та ім'я: {full_name}")
+                    continue
+                if len(parts[0]) > 30 or len(" ".join(parts[1:])) > 30 or len(student_login) > 40:
+                    errors.append(f"Перевірте довжину даних: {full_name}")
+                    continue
+                if student_login in pending_logins or Student.query.filter_by(login=student_login).first():
+                    errors.append(f"Логін {student_login} вже використовується")
+                    continue
+                if Student.query.filter_by(name=" ".join(parts[1:]), surname=parts[0], my_class_id=id).first():
+                    errors.append(f"{full_name} вже знаходиться в цьому класі")
+                    continue
+                pending_logins.add(student_login)
+                students_to_add.append(Student(
+                    login=student_login,
+                    surname=parts[0],
+                    name=" ".join(parts[1:]),
+                    my_class_id=id
+                ))
 
-        for full_name in lines:
-            parts = full_name.split()
-
-            student_surname = parts[0] if len(parts) > 0 else ""
-            student_name = parts[1] if len(parts) > 1 else ""
-
-            # генерация логина как у тебя на фронте
-            base_login = transliterate(student_surname.lower())
-            student_login = f"{student_name[0].lower()}{base_login}" if student_name else base_login
-
-            # проверки
-            if Student.query.filter_by(login=student_login).first():
-                errors.append(f"Логін {student_login} вже існує")
-                continue
-
-            if Student.query.filter_by(name=student_name, surname=student_surname, my_class_id=id).first():
-                errors.append(f"{full_name} вже є в класі")
-                continue
-
-            new_student = Student(
-                login=student_login,
-                name=student_name,
-                surname=student_surname,
-                my_class_id=id
-            )
-
-            DATABASE.session.add(new_student)
-
-        try:
-            DATABASE.session.commit()
-        except Exception as e:
-            DATABASE.session.rollback()
-            print("Error:", e)
+            if not errors and students_to_add:
+                try:
+                    DATABASE.session.add_all(students_to_add)
+                    DATABASE.session.commit()
+                    return flask.redirect(flask.url_for("classroom_app.render_classroom", id=id))
+                except Exception:
+                    DATABASE.session.rollback()
+                    errors.append("Could not add students. Check the logins and try again")
 
     return flask.render_template(
         "class.html",
         classroom=classroom,
-        errors=errors
+        errors="\n".join(errors) if errors else None
     )
 
 @login_required

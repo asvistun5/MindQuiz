@@ -90,11 +90,11 @@
         <p>Додайте нового учня</p>
         <div>
             <label for="students_bulk">Вкажіть прізвище та ім'я учня:</label>
-            <textarea type="text" name="student_surname" id="students_bulk" placeholder="Прізвище та ім'я учня чи учнів (через отступ)" autocomplete="off"></textarea>
+            <textarea type="text" name="students_bulk" id="students_bulk" placeholder="Прізвище та ім'я учня чи учнів (через абзац)" autocomplete="off"></textarea>
         </div>
         <div class="student-login">
             <label for="student_login">Придумайте логін учня:</label>
-            <input type="text" name="student_login" id="student_login" placeholder="Логін учня" autocomplete="off">
+            <textarea name="student_login" id="student_login" placeholder="Логіни учнів (автоматично з'являються)" autocomplete="off" required></textarea>
         </div>
         {% if errors %}
             <h3 id="errors">{{ errors }}</h3>

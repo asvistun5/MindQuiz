@@ -3,7 +3,7 @@
     padding: 0;
     box-sizing: border-box;
     color: white;
-    font-family: "Inter", sans-serif;
+    font-family: 'Inter', sans-serif;
 }
 
 ::-webkit-scrollbar {
@@ -13,7 +13,7 @@
     border-radius: 45px;
 }
 ::-webkit-scrollbar-thumb {
-    background-color: #9C47FF;
+    background-color: #9c47ff;
     border-radius: 45px;
 }
 .room-info {
@@ -22,7 +22,7 @@
 }
 body {
     margin: 0;
-    background-color: #2B2B2B;
+    background-color: #2b2b2b;
     overflow-y: hidden;
 }
 
@@ -55,7 +55,7 @@ body {
     border-radius: 10px;
     gap: 10px;
 }
-#question h2{
+#question h2 {
     width: 70%;
     text-align: center;
 }
@@ -115,7 +115,7 @@ body {
     width: 420px;
     padding: 25px 30px;
     gap: 10px;
-    background-color: #1A1A1A;
+    background-color: #1a1a1a;
     border-radius: 25px;
 }
 
@@ -132,7 +132,7 @@ body {
     height: 40px;
     align-items: center;
     justify-content: center;
-    background-color: #9C47FF;
+    background-color: #9c47ff;
     border-radius: 45px;
 }
 .how-to-join div h3 {
@@ -142,7 +142,7 @@ body {
 .how-to-join h4 {
     font-weight: 600;
     font-size: 20px;
-    color: #9BA1AD;
+    color: #9ba1ad;
 }
 .how-to-join button {
     background: none;
@@ -195,7 +195,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #9C47FF;
+    background-color: #9c47ff;
     padding: 15px;
     font-size: 24px;
     font-weight: bold;
@@ -224,7 +224,7 @@ body {
     flex-direction: column;
     gap: 5px;
 }
-li{
+li {
     cursor: pointer;
     min-height: 25px;
 }
@@ -270,7 +270,7 @@ li{
 li:hover .nicknameline {
     width: 100%;
 }
-.check_mark{
+.check_mark {
     position: relative;
     width: 22px;
     animation: fadeInCheckMark 0.5s forwards;
@@ -347,7 +347,7 @@ li:hover .nicknameline {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #FFFFFF;
+    background-color: #ffffff;
     color: #000000;
     border-radius: 5px;
     height: 30px;
@@ -390,7 +390,7 @@ li:hover .nicknameline {
     align-items: center;
     justify-content: center;
     padding: 25px;
-    background-color: #2B2B2B;
+    background-color: #2b2b2b;
     border-radius: 5px;
 }
 #closeModal {
@@ -456,15 +456,15 @@ li:hover .nicknameline {
     cursor: pointer;
     background: none;
     padding: 10px;
-    color: #AFAFAF;
+    color: #afafaf;
     border: none;
     border-bottom: none;
     transition: border-bottom 0.3s ease-in-out;
 }
 .navButton.selectedNav {
-    color: #9C47FF !important;
+    color: #9c47ff !important;
     border: none;
-    border-bottom: #9C47FF 5px solid !important;
+    border-bottom: #9c47ff 5px solid !important;
 }
 /*  */
 .diagramContainer {
@@ -515,7 +515,7 @@ li:hover .nicknameline {
     gap: 10px;
     max-height: 100%;
     overflow: auto;
-    align-content: flex-start
+    align-content: flex-start;
 }
 .studentsContainer.hideblock {
     display: none;
@@ -543,11 +543,11 @@ li:hover .nicknameline {
 }
 
 .student-right {
-    border-top: #22CE00 3px solid;
+    border-top: #782cce 3px solid;
 }
 
 .student-wrong {
-    border-top: #F03C39 3px solid;
+    border-top: #f03c39 3px solid;
 }
 
 .student-avatar-nickname {
@@ -587,7 +587,6 @@ li:hover .nicknameline {
     max-height: 100%;
     overflow-y: auto;
     gap: 5px;
-
 }
 .answers-student div {
     display: flex;
@@ -596,7 +595,7 @@ li:hover .nicknameline {
 
     padding: 5px 3px;
     border-radius: 5px;
-    background-color: #4D4D4D;
+    background-color: #4d4d4d;
 }
 .answers-student div p {
     font-size: 16px;
@@ -652,10 +651,10 @@ li:hover .nicknameline {
     border-radius: 45px;
     overflow: hidden;
     background-color: #1d1d1d;
-    border: #1A1A1A 1px solid;
+    border: #1a1a1a 1px solid;
 }
 .variant-progress-bar-fill {
-    background-color: #9C47FF;
+    background-color: #9c47ff;
     height: 100%;
 }
 .variant-progress-bar-text {
@@ -733,7 +732,8 @@ li:hover .nicknameline {
     width: fit-content !important;
     padding: 0 !important;
 }
-.closeBtn, .submitBtn {
+.closeBtn,
+.submitBtn {
     padding: 8px 16px;
     text-align: center;
     border-radius: 5px;
@@ -742,12 +742,12 @@ li:hover .nicknameline {
     cursor: pointer;
 }
 .closeBtn {
-    border: 1px #FFFFFF solid;
+    border: 1px #ffffff solid;
     background: transparent;
 }
 .submitBtn {
     border: none;
-    background: #9C47FF;
+    background: #9c47ff;
 }
 .name-question-container {
     display: flex;
@@ -783,7 +783,9 @@ li:hover .nicknameline {
     height: 32px;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
 }
 
 .name-question-image-wrapper:hover .name-question-magnifier {
@@ -819,7 +821,7 @@ li:hover .nicknameline {
     transform: translate(-50%, -50%) scale(1);
     z-index: 10;
     padding: 20px;
-    background-color: #2B2B2B;
+    background-color: #2b2b2b;
     border-radius: 12px;
     transition: all 0.3s ease;
     opacity: 1;
@@ -840,8 +842,10 @@ li:hover .nicknameline {
     pointer-events: none;
     user-select: none;
     opacity: 0;
-    transform: translateY(10px); 
-    transition: opacity 0.5s ease-out 1s, transform 0.5s ease-out 1s;
+    transform: translateY(10px);
+    transition:
+        opacity 0.5s ease-out 1s,
+        transform 0.5s ease-out 1s;
 }
 #modalQRCode:not(.hideqrmodal) p {
     opacity: 1;

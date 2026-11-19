@@ -2,11 +2,10 @@
 <link rel="stylesheet" href="{{ url_for('home_app.static', filename= 'css/home.css') }}" />
 {% endblock %} {% block content %}
 <div class="welcome">
-    <p class="welcome-text"><span>Новий освітницький комплекс</span></p>
-    <div class="line"></div>
+    <img class="preview-image" src="{{ url_for('static', filename='images/preview.svg') }}" alt="MindQuiz preview" />
     <h2 class="welcome-information">
-        <span id="name">MindQuiz</span> — твій зручний помічник у навчанні та роботі,<br />
-        це платформа для <a href="/create-quiz/">створення</a>,
+        <span id="name">MindQuiz</span> — твій ШІ помічник у навчанні та роботі,<br />
+        а також платформа для <a href="/create-quiz/">створення</a>,
         <a href="/execution/">проходження</a> <br />
         та <a>аналізу </a>вікторин
     </h2>

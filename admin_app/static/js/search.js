@@ -70,11 +70,17 @@ document
 
         block.innerHTML = `
             <h3>${query}</h3>
-            <pre style="white-space: pre-wrap; color: white;">${genData.data}</pre>
+            <pre style="white-space: pre-wrap; color: white;">${genData.data.slice(0, 200)}...</pre>
         `;
+
+        editBtn = document.createElement("a");
+        editBtn.className = "btn";
+        editBtn.href = `/host/${genData.quiz_id}`;
+        editBtn.textContent = "Редагувати";
 
         container.innerHTML = "";
         container.appendChild(block);
+        container.appendChild(editBtn);
 
     } catch (err) {
         container.innerHTML =
