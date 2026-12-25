@@ -1,21 +1,34 @@
-document.addEventListener("mousedown", function (event) {
-	const tg = event.target;
-	const button = tg.closest(".create-btn-ripple") || tg.closest('.ripple') || tg.closest(".search form button[type='submit']") || tg.closest(".quiz-card .edit-btn") || tg.closest(".quiz-card .delete-btn");
+const getRippleTarget = target =>
+    (target instanceof Element ? target : target?.parentElement)?.closest(
+        '.create-btn-ripple, .ripple, .search form button[type="submit"], .quiz-card .edit-btn, .quiz-card .delete-btn',
+    )
 
-	if (button) {
-		const ripple = document.createElement("span");
-		const rect = button.getBoundingClientRect();
-		const size = Math.max(rect.width, rect.height);
+document.addEventListener('pointerdown', event => {
+    const button = getRippleTarget(event.target)
+    if (!button) return
 
-		ripple.style.width = ripple.style.height = `${size}px`;
-		ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
-		ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+    const { left, top, width, height } = button.getBoundingClientRect()
+    const size = Math.max(width, height)
+    const ripple = document.createElement('span')
+    ripple.className = 'ripple-effect'
+    ripple.style.width = ripple.style.height = `${size}px`
+    ripple.style.left = `${event.clientX - left - size / 2}px`
+    ripple.style.top = `${event.clientY - top - size / 2}px`
+    button.append(ripple)
+    ripple.addEventListener('animationend', () => ripple.remove(), { once: true })
+})
 
-		ripple.classList.add("ripple-effect");
-		button.appendChild(ripple);
+document.addEventListener('click', event => {
+    const target = getRippleTarget(event.target)
+    if (event.button !== 0 || event.detail === 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
 
-		ripple.addEventListener("animationend", function () {
-			ripple.remove();
-		});
-	}
-});
+    if (target instanceof HTMLButtonElement && target.classList.contains('ripple') && target.form) {
+        event.preventDefault()
+        window.setTimeout(() => target.form.requestSubmit(target), 180)
+        return
+    }
+
+    if (!(target instanceof HTMLAnchorElement)) return
+    event.preventDefault()
+    window.setTimeout(() => window.location.assign(target.href), 180)
+})

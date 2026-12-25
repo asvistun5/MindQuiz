@@ -29,21 +29,26 @@
 	width: 100%;
 	border-radius: 20px;
 	border: 2px solid #2b2b2b;
-	overflow: hidden;
+	overflow: auto hidden;
 }
 .titles {
 	width: 100%;
 	height: 44px;
 	display: grid;
-	grid-template-columns: 170px 40px 1fr 400px;
-	gap: 30px;
 	align-items: center;
+	padding: 0 14px;
 	background-color: #2b2b2b;
+}
+.titles,
+.report {
+	grid-template-columns: minmax(160px, 200px) minmax(90px, 120px) minmax(0, 1fr) minmax(240px, 1.2fr);
+	column-gap: 12px;
 }
 .titlessub {
 	display: grid;
-	grid-template-columns: 100px 100px 100px;
-	gap: 40px;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 12px;
+	min-width: 0;
 }
 .reports {
 	display: flex;
@@ -55,21 +60,22 @@
 	width: 100%;
 	height: 80px;
 	display: grid;
-	grid-template-columns: 155px 75px 1fr 400px;
 	align-items: center;
-	padding-left: 20px;
-	gap: 10px;
+	padding: 0 14px;
+	overflow: hidden;
 	text-decoration: none;
 	border-top: 2px #2b2b2b solid;
 }
 .infoRoom {
 	display: grid;
-	grid-template-columns: 100px 100px 100px;
-	gap: 40px;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 12px;
+	min-width: 0;
 	font-size: 20px;
 	font-weight: 500;
 }
 .report img {
+	justify-self: center;
 	width: 140px;
 	height: 64px;
 	object-fit: cover;
@@ -81,21 +87,46 @@
 	gap: 5px;
 }
 #name {
-	position: relative;
+	min-width: 0;
+	overflow: hidden;
 	font-size: 20px;
 	font-weight: 400;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 #code {
+	min-width: 0;
+	overflow: hidden;
 	font-size: 16px;
 	font-weight: 300;
 	text-align: center;
 	color: #b26fff;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 #rate,
 #students,
 #date1,
 .titlessub h3 {
+	min-width: 0;
+	overflow: hidden;
 	text-align: center;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.titles > h3 {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+	.titles,
+	.report {
+		min-width: 680px;
+	}
 }
 
 .name-div {

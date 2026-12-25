@@ -167,6 +167,12 @@ classroom_app.classroom_app.add_url_rule(
 )
 
 classroom_app.classroom_app.add_url_rule(
+    rule='/calls/<int:id>',
+    view_func=classroom_app.render_call,
+    methods=["GET"]
+)
+
+classroom_app.classroom_app.add_url_rule(
     rule= '/courses/<int:id>',
     view_func= classroom_app.render_course,
     methods= ["POST", "GET"]
@@ -242,6 +248,12 @@ student_app.student_app.add_url_rule(
     rule="/get_active_quizes/<int:classroom_id>",
     view_func= student_app.get_active_quizes,
     methods = ["GET"]
+)
+
+student_app.student_app.add_url_rule(
+    rule="/active-call/<int:classroom_id>",
+    view_func=student_app.get_active_call,
+    methods=["GET"]
 )
 
 project.register_blueprint(

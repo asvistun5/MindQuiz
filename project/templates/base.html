@@ -1,37 +1,37 @@
-<html lang="en">
+<!doctype html>
+<html lang="uk">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>{% block title %} {% endblock %} | MindQuiz</title>
-        {% block head %} {% endblock %}
-        <link
-            rel="icon"
-            type="image/svg+xml"
-            href="{{ url_for('static', filename='images/icon.svg') }}"
-        />
-        <link rel="stylesheet" href="{{ url_for('static', filename= 'css/fonts.css') }}" />
-        <link rel="stylesheet" href="{{ url_for('static', filename= 'css/base.css') }}" />
+        <title>{% block title %}{% endblock %} | MindQuiz</title>
+        {% block head %}{% endblock %}
+        <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/icon.svg') }}" />
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/fonts.css') }}" />
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/ripple.css') }}" />
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/language.css') }}" />
     </head>
     <body>
-        <header class="without-auth">
-            <a href="/" class="logo-title">
-                <img src="{{ url_for('static', filename= 'images/icon.svg') }}" />
-                <h1>MindQuiz</h1>
+        <header class="without-auth" id="top">
+            <a href="/" class="logo unsel">
+                <img class="icon" src="{{ url_for('static', filename='images/icon.svg') }}" alt="" />
+                <img class="wordmark" src="{{ url_for('static', filename='images/logo.svg') }}" alt="MindQuiz" />
             </a>
             {% if not ignore_links %}
             <div class="links">
-                <a href="/execution/" class="enter-code"></a>
-                <a href="/login/" class="login">Увійти</a>
-                <a href="/signup/" class="signin">Зареєструватися</a>
+                <a href="/execution/" class="enter-code ripple" data-en="Enter code">Ввести код</a>
+                <a href="/login/" class="login ripple" data-en="Log in">Увійти</a>
+                <a href="/signup/" class="signin ripple" data-en="Sign up">Зареєструватись</a>
             </div>
             {% else %}
             <div class="links">
-                <a href="/execution/" class="enter-code"></a>
-                <a href="/" class="login">Додому</a>
+                <a href="/execution/" class="enter-code" data-en="Enter code">Ввести код</a>
+                <a href="/" class="login" data-en="Home">На головну</a>
             </div>
             {% endif %}
         </header>
-
-        {% block content %} {% endblock %}
+        {% block content %}{% endblock %}
+        <script src="{{ url_for('static', filename='js/ripple.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/language.js') }}"></script>
     </body>
 </html>

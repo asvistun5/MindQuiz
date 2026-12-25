@@ -1,0 +1,136 @@
+.language-picker-global {
+    position: fixed;
+    z-index: 1000;
+    top: 12px;
+    right: 14px;
+}
+
+.language-picker-inline {
+    position: relative;
+    top: auto;
+    right: auto;
+    flex: 0 0 auto;
+    align-self: center;
+}
+
+.language-picker-admin {
+    position: relative;
+    top: auto;
+    right: auto;
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+.language-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 8px;
+    border: none;
+    border-radius: 12px;
+    background: #2b2b2f;
+    color: #f5f1f8;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.language-picker-inline .language-toggle {
+    justify-content: center;
+    width: 38px;
+    min-height: 38px;
+    padding: 8px;
+    border-color: transparent;
+    background: transparent;
+    color: inherit;
+}
+
+.language-picker-inline .language-toggle:hover {
+    border-color: #ffffff1c;
+    background: #ffffff0d;
+}
+
+.language-toggle svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+}
+
+.language-toggle img {
+    display: block;
+    width: 22px;
+    height: 22px;
+}
+
+.language-picker-admin .language-toggle {
+    justify-content: center;
+    width: 38px;
+    min-height: 38px;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    filter: grayscale(1) opacity(.55);
+    transition: filter 160ms ease;
+}
+
+.language-picker-admin .language-toggle:hover {
+    filter: none;
+}
+
+.language-picker-admin .language-menu {
+    top: auto;
+    bottom: calc(100% + 8px);
+}
+
+.language-menu {
+    position: absolute;
+    z-index: 1001;
+    top: calc(100% + 7px);
+    right: 0;
+    display: flex;
+    visibility: visible;
+    opacity: 1;
+    flex-direction: column;
+    min-width: 140px;
+    padding: 6px;
+    border: 1px solid #514659;
+    border-radius: 16px;
+    background: #2b2b2f;
+    box-shadow: 0 12px 30px #0006;
+    transition: all 0.2s;
+    gap: 6px;
+}
+
+.language-menu[hidden] {
+    visibility: hidden;
+    opacity: 0;
+}
+
+.language-menu button {
+    padding: 9px 11px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #d0c8d7;
+    text-align: left;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.language-menu button:hover {
+    background-color: #453650;
+}
+
+.language-menu button[aria-checked="true"] {
+    background: #aa5ffc;
+    color: white;
+}
+
+.language-picker:not(.language-picker-global) .language-menu {
+    top: auto;
+    bottom: calc(100% + 8px);
+}
+
+#headerEnterCode::after {
+    content: none;
+}

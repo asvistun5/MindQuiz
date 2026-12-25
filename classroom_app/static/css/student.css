@@ -131,12 +131,13 @@
 }
 
 .update-btn {
-    padding: 10px 25px;
+    padding: 12px 25px;
     cursor: pointer;
-    background: #008FFB;
+    background: #8854c3;
     color: #fff;
     border: none;
-    border-radius: 8px;
+    border-radius: 11px;
+    font-size: 15px;
     font-weight: bold;
     transition: opacity 0.2s;
 }

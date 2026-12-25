@@ -1,40 +1,84 @@
-{% extends 'base.html' %} {% block title %} Головна {% endblock %} {% block head %}
-<link rel="stylesheet" href="{{ url_for('home_app.static', filename= 'css/home.css') }}" />
-{% endblock %} {% block content %}
-<div class="welcome">
-    <img class="preview-image" src="{{ url_for('static', filename='images/preview.svg') }}" alt="MindQuiz preview" />
-    <h2 class="welcome-information">
-        <span id="name">MindQuiz</span> — твій ШІ помічник у навчанні та роботі,<br />
-        а також платформа для <a href="/create-quiz/">створення</a>,
-        <a href="/execution/">проходження</a> <br />
-        та <a>аналізу </a>вікторин
-    </h2>
-</div>
-<br />
-<div class="block-quizes">
-    <h2>Популярні вікторини</h2>
-    <div class="quizes">
-        <button class="scroll-btn scroll-left-btn" style="display: none"></button>
-        <div>
-            {% for quiz in quizes %}
-            <a href="/host/{{ quiz.id }}" class="quiz">
-                {% if quiz.public_id_img != None %}
-                <img src="{{ quiz.image }}" alt="" />
-                {% else %}
-                <img src="{{ url_for('library_app.static', filename= quiz.image) }}" alt="" />
-                {% endif %}
-                <h3>{{ quiz.name[:17] + "..." if quiz.name|length > 20 else quiz.name }}</h3>
-                <h4>Aвтор: {{ quiz.user.surname }} {{ quiz.user.name }}</h4>
-                <p class="description">Опис: {{ quiz.description }}</p>
-                <div></div>
-                <p>{{ quiz.count_questions }} запитань</p>
-                <div></div>
-                <p>{{ quiz.codes|length }} проходжень</p>
-            </a>
-            {% endfor %}
+{% extends 'base.html' %}
+{% block title %}Головна{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('home_app.static', filename='css/home.css') }}" />
+{% endblock %}
+{% block content %}
+<main>
+    <section class="welcome">
+        <div class="welcome-copy">
+            <h2 data-en="The quiz and test platform">Платформа тестів та вікторин</h2>
+            <p data-en="MindQuiz is an online platform for taking, creating, and analyzing tests with your own AI assistant.">MindQuiz — онлайн-платформа для проходження, створення та аналізу тестів із власним ШІ-помічником.</p>
+            <a class="welcome-action" href="/execution/" data-en="Browse quizzes">Обрати вікторину</a>
         </div>
-        <button class="scroll-btn scroll-right-btn" style="display: none"></button>
+        <img class="unsel welcome-decoration" src="{{ url_for('static', filename='images/deco2.svg') }}" alt="" />
+        <img class="unsel welcome-spark" src="{{ url_for('static', filename='images/deco1.svg') }}" alt="" />
+    </section>
+    <div class="home-content">
+        <section class="block-quizes" id="quizzes">
+            <h2 data-en="Popular quizzes">Популярні вікторини</h2>
+            <div class="quizes">
+                <button class="scroll-btn scroll-left-btn" aria-label="Прокрутити вліво" data-en-label="Scroll left" style="display: none"></button>
+                <div>
+                    {% for quiz in quizes %}
+                    <a href="/host/{{ quiz.id }}" class="quiz">
+                        {% if quiz.public_id_img != None %}
+                        <img class="unsel" src="{{ quiz.image }}" alt="" />
+                        {% else %}
+                        <img class="unsel" src="{{ url_for('library_app.static', filename=quiz.image) }}" alt="" />
+                        {% endif %}
+                        <h3>{{ quiz.name[:17] + "..." if quiz.name|length > 20 else quiz.name }}</h3>
+                        <h4><span data-en="By">Автор:</span> {{ quiz.user.surname }} {{ quiz.user.name }}</h4>
+                        <p class="description"><span data-en="Description:">Опис:</span> {{ quiz.description }}</p>
+                        <div></div>
+                        <p>{{ quiz.count_questions }} <span data-en="questions">запитань</span></p>
+                        <div></div>
+                        <p>{{ quiz.codes|length }} <span data-en="plays">проходжень</span></p>
+                    </a>
+                    {% endfor %}
+                </div>
+                <button class="scroll-btn scroll-right-btn" aria-label="Прокрутити вправо" data-en-label="Scroll right" style="display: none"></button>
+            </div>
+        </section>
+        <section class="benefits">
+            <h2 data-en="Why choose us?">Чому саме ми?</h2>
+            <div class="benefit-list">
+                <article class="benefit"><span class="benefit-icon unsel"><img src="{{ url_for('static', filename='images/landing/fast.svg') }}" alt="" /></span><div><h3 data-en="Quick and easy">Швидко й зручно</h3><p data-en="Pick a ready-made quiz from the catalog and start right away.">Обирай готову вікторину з каталогу й одразу починай.</p></div></article>
+                <article class="benefit"><span class="benefit-icon unsel"><img src="{{ url_for('static', filename='images/landing/friends.svg') }}" alt="" /></span><div><h3 data-en="Play with friends">Гра з друзями</h3><p data-en="Join a shared quiz with a code.">Приєднуйся до спільної вікторини за кодом.</p></div></article>
+                <article class="benefit"><span class="benefit-icon unsel"><img src="{{ url_for('static', filename='images/landing/topics.svg') }}" alt="" /></span><div><h3 data-en="Topics for every taste">Теми на будь-який смак</h3><p data-en="From planets and capitals to riddles and logic puzzles.">Від планет і столиць до загадок та логічних задач.</p></div></article>
+                <article class="benefit"><span class="benefit-icon unsel"><img src="{{ url_for('static', filename='images/landing/practic.svg') }}" alt="" /></span><div><h3 data-en="Practice your memory">Практика для пам’яті</h3><p data-en="Questions help you recall what you already know.">Запитання допомагають пригадати знайоме.</p></div></article>
+                <article class="benefit"><span class="benefit-icon unsel"><img src="{{ url_for('static', filename='images/landing/ai.svg') }}" alt="" /></span><div><h3 data-en="Save time">Економія часу</h3><p data-en="AI helps teachers create tests faster.">ШІ допомагає вчителям швидше створювати тести.</p></div></article>
+                <article class="benefit"><span class="benefit-icon unsel"><img src="{{ url_for('static', filename='images/landing/time.svg') }}" alt="" /></span><div><h3 data-en="Go at your own pace">Власний темп</h3><p data-en="Take quizzes on your own whenever it suits you.">Проходь вікторини самостійно, коли тобі зручно.</p></div></article>
+            </div>
+        </section>
+        <section class="home-cta">
+            <div><h2 data-en="Ready to get started?">Готові почати?</h2><p data-en="Choose a quiz or enter a code to play with friends.">Обери вікторину або введи код, щоб зіграти з друзями.</p></div>
+            <a class="unsel" href="/execution/"><span data-en="Browse quizzes">Обрати вікторину</span> <span aria-hidden="true">→</span></a>
+        </section>
+        <footer class="home-footer" id="footer">
+            <div class="footer-top">
+                <div class="footer-about">
+                    <a href="/" aria-label="MindQuiz"><img class="unsel" src="{{ url_for('static', filename='images/logo.svg') }}" alt="MindQuiz" /></a>
+                    <p data-en="Quizzes for curious minds. Play solo or with friends.">Вікторини для допитливих.<br />Грай самостійно або разом із друзями.</p>
+                </div>
+                <nav class="footer-nav"><h3 data-en="Explore">Розділи сайту</h3><a href="#quizzes" data-en="All quizzes">Усі вікторини</a><a href="/execution/" data-en="Start playing">Почати гру</a><a href="/signup/" data-en="Sign up">Зареєструватись</a></nav>
+                <div class="footer-social"><h3 data-en="Social media">Соціальні мережі</h3><a href="https://youtube.com">YouTube ↗</a></div>
+            </div>
+            <div class="footer-bottom">
+                <p data-en="© 2026 MindQuiz&lt;br&gt;All rights reserved.">© 2026 MindQuiz<br />Всі права захищені.</p>
+                <div class="footer-controls">
+                    <div class="language-picker">
+                        <button class="language-toggle" type="button" aria-haspopup="true" aria-expanded="false"><span class="language-current">Українська</span><span aria-hidden="true">⌄</span></button>
+                        <div class="language-menu" role="menu" hidden>
+                            <button type="button" role="menuitemradio" aria-checked="true" data-language="uk">Українська</button>
+                            <button type="button" role="menuitemradio" aria-checked="false" data-language="en">English</button>
+                        </div>
+                    </div>
+                    <a href="#top" data-en="Back to top ↑">На початок ↑</a>
+                </div>
+            </div>
+        </footer>
     </div>
-</div>
+</main>
 <script src="{{ url_for('home_app.static', filename='js/scroll.js') }}"></script>
 {% endblock %}

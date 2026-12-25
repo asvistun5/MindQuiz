@@ -1,10 +1,3 @@
-@keyframes ripple-animation {
-    to {
-        transform: scale(5);
-        opacity: 0;
-    }
-}
-
 * {
     padding: 0;
     margin: 0;
@@ -61,18 +54,14 @@ aside img {
 .title-logo {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 14px;
 }
-.title-logo img {
+.title-logo img:first {
     width: 36px;
     height: 36px;
 }
-.title-logo h1 {
-    color: white;
-    font-family: 'inter';
-    font-weight: 700;
-    display: flex;
-    align-items: center;
+.title-logo .text {
+    width: 108px;
 }
 
 h1 {
@@ -244,23 +233,17 @@ input:focus {
     outline: solid #b26fff 1px;
 }
 
-.create-btn-ripple {
-    position: relative;
-    overflow: hidden;
-}
-
-.ripple-effect {
-    position: absolute;
-    border-radius: 50%;
-    transform: scale(0);
-    animation: ripple-animation 1s linear;
-    background-color: rgba(0, 0, 0, 0.119);
-    pointer-events: none;
-}
 .bottom-aside {
     position: absolute;
     left: 15px;
     bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: calc(100% - 30px);
+}
+.bottom-copy {
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -352,8 +335,9 @@ img {
         width: 100%;
     }
     #asideCreate button {
+        height: 42px;
         padding: 0;
-        border-radius: 5px;
+        border-radius: 11px;
     }
     #asideCreate p {
         opacity: 0;
@@ -433,7 +417,7 @@ img {
     }
     aside.opened {
         transform: translateX(0);
-        width: 280px;
+        width: 300px;
         border-radius: 0 20px 20px 0;
     }
     .main {
@@ -466,7 +450,7 @@ img {
         display: flex;
         border: 1.5px #ffffff solid;
         background-color: #2b2b2b;
-        border-radius: 5px;
+        border-radius: 8px;
         text-wrap: nowrap;
     }
     #asideEnterCode p {
@@ -511,8 +495,4 @@ img {
     .divider {
         height: 2px;
     }
-}
-.ripple {
-    position: relative;
-    overflow: hidden;
 }

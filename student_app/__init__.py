@@ -6,5 +6,6 @@ from .views import (
     render_statistic_page,
     report_view,
     get_student_stats,
-    get_active_quizes
+    get_active_quizes,
+    get_active_call
 )

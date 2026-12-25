@@ -1,0 +1,6 @@
+.student-class-card { width: min(760px, 100%); padding: 28px; border-radius: 20px; background: #292929; color: #fff; }
+.student-class-card h2 { margin: 0 0 12px; }
+.student-class-card p { color: #c5c5c5; }
+.student-call-link { display: inline-flex; align-items: center; min-height: 42px; padding: 0 17px; border-radius: 10px; background: #9c47ff; color: #fff; text-decoration: none; }
+.student-call-link:hover { background: #782cce; }
+.is-hidden { display: none !important; }

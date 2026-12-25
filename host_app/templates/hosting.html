@@ -10,6 +10,7 @@
             href="{{ url_for('static', filename='images/icon.svg') }}"
         />
         <link rel="stylesheet" href="{{ url_for('static', filename='css/fonts.css') }}" />
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/language.css') }}" />
         <link
             rel="stylesheet"
             href="{{ url_for('host_app.static', filename='css/hostingroom.css') }}"
@@ -743,5 +744,6 @@
             });
         </script>
         <script src="{{ url_for('host_app.static', filename='js/copy.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/language.js') }}"></script>
     </body>
 </html>

@@ -29,7 +29,7 @@
 form {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 44px;
 }
 .main p {
     color: white;
@@ -52,12 +52,12 @@ form {
     min-width: 60px;
 }
 button {
-    width: 200px;
+    width: 220px;
     height: 50px;
     background-color: #B26FFF;
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 11px;
     cursor: pointer;
     font-size: 16px;
     font-weight: 400;

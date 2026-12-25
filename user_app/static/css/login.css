@@ -1,7 +1,13 @@
+body {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
 form {
     position: relative;
-    left: 50%;
-    top: 25%;
+    left: auto;
+    top: auto;
     width: 525px;
     background-color: #262626;
     border-radius: 30px;
@@ -11,9 +17,8 @@ form {
     align-items: center;
     gap: 20px;
     padding: 20px 30px;
-    left: 50%;
-    top: 25%;
-    transform: translate(-50%, -25%);
+    margin: auto;
+    transform: none;
 }
 
 h2 {
@@ -69,25 +74,30 @@ input {
 .submit button {
     color: #FFFFFF;
     font-family: 'Inter';
-    font-size: 22px;
-    font-weight: 300;
-    padding: 10px 40px;
-    background-color: #3860FD;
-    width: 100%;
+    font-size: 20px;
+    padding: 14px 22px;
+    background-color: #9e44fb;
     border: none;
     border-radius: 75px;
     outline: none;
     cursor: pointer;
+    transition: background-color 180ms ease, transform 180ms ease;
 }
 
 .submit button:hover {
-    background-color: #2b4edc;
+    background-color: #8a3ce3;
+    transform: translateY(-1px);
+}
+
+.submit button {
+    transition: background-color 180ms ease, transform 180ms ease;
 }
 .submit p {
     color: #FFFFFF;
     font-family: 'Inter', sans-serif;
     font-size: 1vw;
     font-weight: 300;
+    margin-top: 8px;
 }
 
 .submit p {
@@ -98,7 +108,7 @@ input {
     text-align: center;
 }
 .submit p a{
-    color: #3860FD;
+    color: #b479ed;
 }
 
 .choose-login {

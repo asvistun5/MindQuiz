@@ -14,6 +14,9 @@ project = flask.Flask(
 project.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')
 project.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL') or 'sqlite:///data.db'
 project.secret_key = project.config['SECRET_KEY']
+project.config['TURN_URL'] = os.environ.get('TURN_URL', '')
+project.config['TURN_USERNAME'] = os.environ.get('TURN_USERNAME', '')
+project.config['TURN_PASSWORD'] = os.environ.get('TURN_PASSWORD', '')
 
 DATABASE = flask_sqlalchemy.SQLAlchemy(app=project)
 migrate = flask_migrate.Migrate(app=project, db=DATABASE)

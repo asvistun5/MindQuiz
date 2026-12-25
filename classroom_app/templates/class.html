@@ -22,11 +22,12 @@
             <button class="tab selected" id="students" data-tab="students">Учні</button>
             <button class="tab not" id="graphic" data-tab="graphic">Успішність</button>
             <button class="tab not" id="history" data-tab="history">Історія</button>
-            <div class="addnewclass">
-                <button id="add" data-label="addStudent">Додати нового учня</button>
-            </div>
         </div>
         <div class="copy-container tab-content" data-content="students">
+            <button id="add" data-label="addStudent">
+                <p>Додати учнів</p>
+            </button>
+            <!--<a class="start-call-button" href="/classrooms/calls/{{ classroom.id }}">Почати зустріч</a>-->
             <p id="text-copy"></p>
             <button id="copy-btn"><img id="img-copy" src="{{ url_for('host_app.static', filename='images/copy.svg') }}"></button>
         </div>

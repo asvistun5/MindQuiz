@@ -10,6 +10,7 @@
         />
         <link rel="stylesheet" href="{{ url_for('static', filename= 'css/fonts.css') }}" />
         <link rel="stylesheet" href="{{ url_for('static', filename= 'css/base_student.css') }}" />
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/language.css') }}" />
         {% block head %} {% endblock %}
     </head>
     <body>
@@ -21,6 +22,7 @@
             <a href="/execution/" class="enter-code" id="asideEnterCode">
                 <p>Введіть код</p>
             </a>
+            <a href="/classrooms/calls/{{ current_user.my_class_id }}" id="activeClassCall" class="student-call-sidebar is-hidden">Приєднатися до дзвінка</a>
             <div class="links">
                 <a class="tab-link" href="/student/statistic">
                     <div class="tab-link-content">
@@ -58,6 +60,7 @@
                 </button>
                 {% endif %}
                 <h2 class="name-page">{% block name_page %}{% endblock %}</h2>
+                {% block page_status %}{% endblock %}
                 <div class="extended-name">{% block extended_name %}{% endblock %}</div>
             </div>
             <div class="secondNav">
@@ -74,5 +77,18 @@
         <script src="{{ url_for('static', filename= 'js/ApexCharts.js') }}"></script>
         <script src="{{ url_for('static', filename= 'js/openCloseBurgerMenu.js') }}"></script>
         <script src="{{ url_for('static', filename= 'js/goBack.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/language.js') }}"></script>
+        <script>
+            const activeCallLink = document.getElementById("activeClassCall");
+            async function refreshActiveCall() {
+                try {
+                    const result = await fetch(`/student/active-call/{{ current_user.my_class_id }}`);
+                    const call = await result.json();
+                    activeCallLink.classList.toggle("is-hidden", !call.active);
+                } catch {}
+            }
+            refreshActiveCall();
+            setInterval(refreshActiveCall, 5000);
+        </script>
     </body>
 </html>

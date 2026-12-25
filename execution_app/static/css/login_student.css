@@ -25,11 +25,9 @@ body {
     top: 50%;
     transform: translate(-50%, -50%);
 }
-.form_enter h1 {
-    font-family: 'Inter';
-    font-weight: bold;
-    font-size: 40px;
-    color: white;
+.brand-logo {
+    width: 180px;
+    height: auto;
 }
 
 .form_enter p {

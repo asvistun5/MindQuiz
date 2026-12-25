@@ -16,13 +16,13 @@
     <div class="headerClassroom">
         <h1>Ваші класи:</h1>
         <div class="addnewclass">
-            <button id="add" data-label="classroom">Додайте новий клас!</button>
+            <button class="ripple" id="add" data-label="classroom">Додайте новий клас!</button>
         </div>
     </div>
     {% if class_groups %}
         <div class="content">
             {% for classroom in class_groups %}
-                <a class="classroom-link" href="/classrooms/{{ classroom.id }}">{{ classroom.number }}-{{ classroom.char }}</a>
+                <a class="classroom-link ripple" href="/classrooms/{{ classroom.id }}">{{ classroom.number }}-{{ classroom.char }}</a>
             {% endfor %}
         </div>
     {% else %}
@@ -31,7 +31,7 @@
     <div class="headerClassroom">
         <h1>Ваші курси:</h1>
         <div class="addnewclass">
-            <button id="add" data-label="course">Додайте новий курс!</button>
+            <button class="ripple" id="add" data-label="course">Додайте новий курс!</button>
         </div>
     </div>
     {% if courses %}

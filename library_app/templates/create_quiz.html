@@ -6,8 +6,9 @@
         <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/icon.svg') }}">
         <link rel="stylesheet" href="{{ url_for('library_app.static', filename= 'css/create_quiz.css') }}">
         <link rel="stylesheet" href="{{ url_for('static', filename= 'css/fonts.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/language.css') }}" />
     </head>
-    <body>
+    <body data-no-language-picker>
         <header>
             <div>
                 <a href="/library/" title="Вийти"><img src="{{ url_for('library_app.static', filename= 'images/arrow.svg') }}"></a>
@@ -376,5 +377,6 @@
         <script src="{{ url_for('library_app.static',filename= 'js/uploadImageQ.js') }}"></script>
         <script src="{{ url_for('library_app.static', filename='js/editQuestion.js') }}"></script>
         <script src="{{ url_for('library_app.static', filename='js/searchCreateQuiz.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/language.js') }}"></script>
     </body>
 </html>

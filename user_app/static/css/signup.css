@@ -1,8 +1,15 @@
+body {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
 form {
     position: relative;
-    left: 50%;
-    top: 25%;
-    transform: translate(-50%, -25%);
+    left: auto;
+    top: auto;
+    margin: auto;
+    transform: none;
     width: 525px;
     height: 620px;
     border-radius: 40px;
@@ -127,23 +134,29 @@ h2 {
 .submit button {
     color: #FFFFFF;
     font-family: 'Inter';
-    font-size: 22px;
-    font-weight: 300;
-    padding: 10px 40px;
-    background-color: #3860FD;
+    font-size: 20px;
+    padding: 14px 22px;
+    background-color: #9e44fb;
     border: none;
     border-radius: 75px;
     outline: none;
     cursor: pointer;
+    transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.submit button:hover {
+    background-color: #8a3ce3;
+    transform: translateY(-1px);
 }
 .submit p {
     color: #FFFFFF;
     font-family: 'Inter';
     font-size: 18px;
     font-weight: 300;
+    margin-top: 8px;
 }
 .submit p a{
-    color: #3860FD;
+    color: #b479ed;
 }
 
 #status {

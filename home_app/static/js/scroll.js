@@ -1,48 +1,28 @@
-const quizesContainer = document.querySelector('.quizes > div')
-const leftBtn = document.querySelector('.scroll-left-btn')
-const rightBtn = document.querySelector('.scroll-right-btn')
+const quizes = document.querySelector('.quizes')
+const quizesContainer = quizes?.querySelector(':scope > div')
+const leftBtn = quizes?.querySelector('.scroll-left-btn')
+const rightBtn = quizes?.querySelector('.scroll-right-btn')
+const topLink = document.querySelector('.footer-bottom a[href="#top"]')
 
-leftBtn.onclick = () => {
-    quizesContainer.scrollBy({ left: -238, behavior: 'smooth' })
-    setTimeout(updateButtons, 300)
-}
-
-rightBtn.onclick = () => {
-    quizesContainer.scrollBy({ left: 238, behavior: 'smooth' })
-    setTimeout(updateButtons, 300)
-}
-
-let scrollAmount = 0
-let isScrolling = false
-
-quizesContainer.addEventListener('wheel', e => {
-    e.preventDefault()
-    scrollAmount += e.deltaY
-    if (!isScrolling) smoothScroll()
+topLink?.addEventListener('click', event => {
+    event.preventDefault()
+    window.scrollTo({ top: 0, behavior: 'smooth' })
 })
 
-function smoothScroll() {
-    isScrolling = true
-    const step = scrollAmount * 0.1
-    quizesContainer.scrollLeft += step
-    scrollAmount -= step
-    if (Math.abs(scrollAmount) > 0.5) {
-        requestAnimationFrame(smoothScroll)
-    } else {
-        isScrolling = false
-        scrollAmount = 0
+if (quizes && quizesContainer && leftBtn && rightBtn) {
+    const updateButtons = () => {
+        const maxScroll = quizesContainer.scrollWidth - quizesContainer.clientWidth
+        const atStart = quizesContainer.scrollLeft <= 1
+        const atEnd = maxScroll <= 1 || quizesContainer.scrollLeft >= maxScroll - 1
+        quizes.classList.toggle('at-start', atStart)
+        quizes.classList.toggle('at-end', atEnd)
+        leftBtn.style.display = atStart ? 'none' : 'block'
+        rightBtn.style.display = atEnd ? 'none' : 'block'
     }
+
+    leftBtn.onclick = () => quizesContainer.scrollBy({ left: -300, behavior: 'smooth' })
+    rightBtn.onclick = () => quizesContainer.scrollBy({ left: 300, behavior: 'smooth' })
+    quizesContainer.addEventListener('scroll', updateButtons)
+    window.addEventListener('resize', updateButtons)
     updateButtons()
 }
-
-function updateButtons() {
-    if (quizesContainer.scrollWidth <= quizesContainer.clientWidth) {
-        return;
-    }
-    const maxScroll = quizesContainer.scrollWidth - quizesContainer.clientWidth
-    leftBtn.style.display = quizesContainer.scrollLeft <= 0 ? 'none' : 'block'
-    rightBtn.style.display = quizesContainer.scrollLeft >= maxScroll - 1 ? 'none' : 'block'
-}
-
-quizesContainer.addEventListener('scroll', updateButtons)
-document.addEventListener('DOMContentLoaded', updateButtons)

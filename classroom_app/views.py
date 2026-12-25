@@ -118,6 +118,20 @@ def render_classroom(id):
     )
 
 @login_required
+def render_call(id):
+    classroom = GroupClass.query.get_or_404(id)
+    role = flask.session.get("user_role")
+    if role == "teacher":
+        if classroom.teacher_id != flask_login.current_user.id:
+            return flask.abort(403)
+    elif role == "student":
+        if flask_login.current_user.my_class_id != classroom.id:
+            return flask.abort(403)
+    else:
+        return flask.abort(403)
+    return flask.render_template("call.html", classroom=classroom, role=role)
+
+@login_required
 @teacher_required
 def render_course(id):
     course = Course.query.get(id)

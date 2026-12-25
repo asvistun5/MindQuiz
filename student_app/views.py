@@ -5,6 +5,7 @@ from classroom_app import Student, GroupClass
 from library_app.models import Question, Quiz, Room, SessionAnswer, SessionParticipant, StudentReport
 from project.decorators import login_required, student_required
 from user_app.models import User
+from host_app.call_events import active_calls
 
 @login_required
 @student_required
@@ -28,15 +29,32 @@ def render_statistic_page():
 def render_classroom_page():
     return flask.render_template(
         template_name_or_list= 'student_classroom.html',
-        main_page= True
+        main_page= True,
+        active_call=active_calls.get(flask_login.current_user.my_class_id, {}).get('active', False)
     )
 
 @login_required
 @student_required
+def get_active_call(classroom_id):
+    if flask_login.current_user.my_class_id != classroom_id:
+        return flask.jsonify({"active": False}), 403
+    return flask.jsonify({"active": active_calls.get(classroom_id, {}).get("active", False)})
+
+@login_required
+@student_required
 def render_profile_page():
+    reports = flask_login.current_user.my_reports
+    points = sum(report.score for report in reports)
+    success = round(sum(report.percentage for report in reports) / len(reports)) if reports else 0
+    total_questions = sum(report.total_questions for report in reports)
+    correct_answers = sum(report.correct_answers for report in reports)
+    progress = round(correct_answers / total_questions * 100) if total_questions else 0
     return flask.render_template(
-        template_name_or_list= 'student_profile.html',
-        main_page= True
+        template_name_or_list='student_profile.html',
+        main_page=True,
+        points=points,
+        success=success,
+        progress=progress
     )
 
 @login_required
@@ -62,7 +80,7 @@ def report_view(hash_code):
                 "id": q.id,
                 "text": q.name,
                 "type": q.type,
-                "your_answer": "Пропущений...",
+                "your_answer": "Пропущених...",
                 "correct_answer": "Правильної відповідді не буде відображено. Ви під'єднались пізніше ніж воно було пройдено",
                 "is_correct": False,
                 "is_skipped": True,

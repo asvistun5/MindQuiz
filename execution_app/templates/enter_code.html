@@ -4,6 +4,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Ввести код | MindQuiz</title>
         <link rel="stylesheet" href="{{ url_for('static', filename='css/fonts.css') }}" />
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/language.css') }}" />
         <link
             rel="stylesheet"
             href="{{ url_for('execution_app.static', filename='css/execution.css') }}"
@@ -29,5 +30,6 @@
                 {% endif %}
             </div>
         </form>
+        <script src="{{ url_for('static', filename='js/language.js') }}"></script>
     </body>
 </html>

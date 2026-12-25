@@ -170,7 +170,12 @@ def render_login():
 @login_required
 @teacher_required
 def render_profile():
-    return flask.render_template(template_name_or_list="profile.html")
+    return flask.render_template(
+        template_name_or_list="profile.html",
+        main_page=True,
+        classes_count=len(flask_login.current_user.classes),
+        quizzes_count=len(flask_login.current_user.created_quizes)
+    )
 
 def logout():
     flask_login.logout_user()
@@ -179,4 +184,3 @@ def logout():
     if redirect_url:
         return flask.redirect(redirect_url)
     return flask.redirect("/")
-    

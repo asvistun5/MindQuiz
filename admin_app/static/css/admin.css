@@ -26,8 +26,9 @@
 .search h2 {
 	font-family: "Inter";
 	font-size: 26px;
-	font-weight: 300;
+	font-weight: 500;
 	color: white;
+	margin-top: 6px;
 }
 .search form img {
 	width: 25px;
@@ -70,7 +71,7 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	width: 34px;
+	min-width: 34px;
 	height: 34px;
 	border-radius: 50%;
 	background-color: #782cce;
@@ -154,9 +155,12 @@
 	opacity: 0.8;
 }
 .quiz hr {
+	opacity: 0.6;
 	width: 90%;
-	background-color: #ffffffb7;
-	color: #ffffffb7;
+	background-color: white;
+	height: 2px;
+	border: none;
+	border-radius: 8px;
 }
 .quiz-description {
 	height: 45px;

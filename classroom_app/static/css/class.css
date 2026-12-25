@@ -25,10 +25,33 @@ main p {
 }
 .copy-container {
     display: flex;
+    justify-content: flex-end;
     align-items: center;
     gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+.start-call-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 10px;
+    background: #9c47ff;
+    color: #fff;
+    font-size: 16px;
+    text-decoration: none;
+    transition: background 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.start-call-button:hover { 
+    background: #782cce; 
 }
 #copy-btn {
+    flex-shrink: 0;
     background: none;
     border: none;
     cursor: pointer;
@@ -183,8 +206,11 @@ input::-webkit-inner-spin-button {
     visibility: hidden;
 }
 #add {
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 140px;
     height: 40px;
-    background-color: #08c457;
+    background-color: #04c184;
     border: none;
     border-radius: 10px;
     color: white;
@@ -196,6 +222,20 @@ input::-webkit-inner-spin-button {
     align-items: center;
     justify-content: center;
     padding: 0 15px;
+    overflow: hidden;
+}
+
+#add p {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    width: 100%;
+}
+
+.start-call-button {
+    flex-shrink: 1;
+    min-width: 0;
 }
 .studentContainer {
     color: white;
@@ -353,6 +393,11 @@ input::-webkit-inner-spin-button {
     align-items: center;
     width: 100%;
     gap: 10px;
+}
+#text-copy {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 @media screen and (max-width: 600px) {
     .addnewclass {

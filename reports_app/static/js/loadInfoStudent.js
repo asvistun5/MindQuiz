@@ -58,8 +58,8 @@ document.addEventListener("DOMContentLoaded", () => {
                             <h3>Запитання №${index + 1}</h3>
                             <h4>${ans.question_text}</h4>
                             <div class="answers">
-                                <p>Твоя відповідь: ${userAnswer}</p>
-                                <p>Правильна: ${correctAnswer}</p>
+                                ${ans.answer === "Пропущений..." || ans.answer[0] === "Пропущений" ? `<p>Пропущений</p>` : `<p>Відповідь: ${userAnswer}</p>`}
+                                ${!ans.is_correct ? `<p>Правильно: ${correctAnswer}</p>` : ""}
                             </div>
                             <p class="points">${Number(ans.is_correct)}/1</p>
                         `;

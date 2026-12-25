@@ -1,0 +1,437 @@
+body:has(#callPage) > aside {
+    width: 80px;
+    align-items: center;
+    padding: 12px 10px;
+    gap: 18px;
+}
+
+body:has(#callPage) > aside .title-logo h1,
+body:has(#callPage) > aside .title-logo .wordmark,
+body:has(#callPage) > aside .links p,
+body:has(#callPage) > aside .bottom-aside,
+body:has(#callPage) > aside .student-call-sidebar,
+body:has(#callPage) > aside #asideEnterCode,
+body:has(#callPage) > aside #asideButtons {
+    display: none;
+}
+
+body:has(#callPage) .nav {
+    width: calc(100% - 80px);
+    height: 60px;
+    padding: 0 16px;
+}
+
+body:has(#callPage) #headerCreate {
+    display: none;
+}
+
+body:has(#callPage) .main {
+    left: 80px;
+    top: 60px;
+    width: calc(100% - 80px);
+}
+
+.main:has(#callPage) {
+    top: 60px;
+    height: calc(100vh - 60px);
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+}
+
+.call-page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 18px 18px 14px;
+    color: #fff;
+}
+
+.call-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 36px;
+    margin-bottom: 12px;
+}
+
+.call-heading h2 {
+    overflow: hidden;
+    font-size: 17px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.call-heading p {
+    flex: 0 0 auto;
+    color: #bdbdbd;
+    font-size: 13px;
+}
+
+.call-layout {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 16px;
+    min-height: 0;
+}
+
+.call-stage {
+    display: grid;
+    grid-auto-rows: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 0;
+}
+
+.video-tile {
+    position: relative;
+    min-width: 0;
+    min-height: 180px;
+    aspect-ratio: 1.46;
+    overflow: hidden;
+    border: 1px solid #3b3b3b;
+    border-radius: 22px;
+    background: linear-gradient(150deg, #292929, #1d1d1d);
+    isolation: isolate;
+}
+
+.video-tile video {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.local-tile.is-speaking {
+    border: 2px solid #00c391;
+}
+
+.video-placeholder {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    display: grid;
+    place-items: center;
+}
+
+.video-placeholder svg {
+    width: 78px;
+    height: 78px;
+    padding: 16px;
+    border-radius: 50%;
+    background: #444;
+    fill: #fff;
+}
+
+.video-placeholder svg path {
+    stroke: #fff;
+    stroke-width: 2;
+}
+
+.local-tile.has-video .video-placeholder {
+    display: none;
+}
+
+.video-tile.has-video .video-placeholder {
+    display: none;
+}
+
+.tile-name {
+    position: absolute;
+    z-index: 2;
+    bottom: 10px;
+    left: 10px;
+    max-width: calc(100% - 54px);
+    overflow: hidden;
+    padding: 5px 8px;
+    border-radius: 7px;
+    background: #111d;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tile-mic {
+    position: absolute;
+    z-index: 2;
+    right: 10px;
+    bottom: 10px;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border-radius: 50%;
+    background: #262626e8;
+    color: #c8c8c8;
+}
+
+.tile-mic svg,
+.participant-mic svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.tile-mic.is-live {
+    background: #00c391;
+    color: #fff;
+}
+
+.remote-videos {
+    display: contents;
+}
+
+.call-participants {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    min-width: 0;
+    padding: 16px 8px;
+    overflow: hidden auto;
+    border-radius: 24px;
+    background: #303030;
+}
+
+.call-participants h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 4px 10px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#participantBadge {
+    display: grid;
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    place-items: center;
+    border-radius: 50%;
+    background: #454545;
+    font-size: 13px;
+}
+
+#participantList {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.participant-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 6px;
+    border-radius: 13px;
+}
+
+.participant-row.is-speaking {
+    background: #424242;
+}
+
+.participant-avatar {
+    display: grid;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #454545;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.participant-avatar svg {
+    width: 19px;
+    height: 19px;
+    fill: #fff;
+}
+
+.participant-identity {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.participant-name,
+.participant-status {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.participant-name {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.participant-status {
+    color: #bdbdbd;
+    font-size: 10px;
+}
+
+.participant-row.is-speaking .participant-status {
+    color: #00c391;
+}
+
+.participant-mic {
+    display: grid;
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    color: #aaa;
+}
+
+.participant-mic.is-live {
+    color: #00c391;
+}
+
+.call-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    align-self: center;
+    margin-top: 12px;
+    padding: 8px;
+    border-radius: 16px;
+    background: #333;
+    box-shadow: 0 4px 10px #0004;
+}
+
+.call-control {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 0;
+    border-radius: 11px;
+    background: #454545;
+    color: #fff;
+    cursor: pointer;
+    transition: background 160ms ease, transform 160ms ease;
+}
+
+.call-control:hover {
+    transform: translateY(-1px);
+    background: #555;
+}
+
+.call-control svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.call-control.is-off {
+    background: #5a3a72;
+}
+
+.leave-control,
+.leave-control:hover {
+    width: 56px;
+    background: #e02a38;
+}
+
+.call-notice {
+    position: absolute;
+    right: 16px;
+    bottom: 76px;
+    left: 16px;
+    color: #ffcf7a;
+    font-size: 13px;
+    text-align: center;
+    pointer-events: none;
+}
+
+@media (max-width: 900px) {
+    .call-layout {
+        grid-template-columns: minmax(0, 1fr) 190px;
+        gap: 10px;
+    }
+
+    .call-participants {
+        padding: 12px 6px;
+    }
+}
+
+@media (max-width: 700px) {
+    .main:has(#callPage) {
+        height: calc(100dvh - 60px);
+        overflow: auto;
+    }
+
+    .call-page {
+        min-height: 100%;
+        height: auto;
+        padding: 12px;
+    }
+
+    .call-layout {
+        flex: initial;
+        grid-template-columns: 1fr;
+    }
+
+    .call-stage {
+        grid-auto-rows: auto;
+    }
+
+    .video-tile {
+        aspect-ratio: 1.4;
+    }
+
+    .call-participants {
+        max-height: 180px;
+    }
+
+    .call-controls {
+        position: sticky;
+        bottom: 8px;
+        z-index: 3;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 460px) {
+    .call-stage {
+        grid-template-columns: 1fr;
+    }
+
+    .call-heading h2 {
+        font-size: 15px;
+    }
+
+    .call-heading p {
+        font-size: 11px;
+    }
+}

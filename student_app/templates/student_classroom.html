@@ -1,17 +1,36 @@
 {% extends 'base_student.html' %}
 
-{% block title %}
-    Мій клас {{ current_user.classroom.number }}-{{ current_user.classroom.char }}
-{% endblock %}
+{% block title %}Мій клас {{ current_user.classroom.number }}-{{ current_user.classroom.char }}{% endblock %}
 
 {% block head %}
-    <link rel="stylesheet" href="{{ url_for('student_app.static', filename= 'css/student_classroom.css') }}">
+<link rel="stylesheet" href="{{ url_for('student_app.static', filename='css/student_classroom.css') }}">
 {% endblock %}
 
-{% block name_page %}
-    Мій клас {{ current_user.classroom.number }}-{{ current_user.classroom.char }}
-{% endblock %}
+{% block name_page %}Мій клас {{ current_user.classroom.number }}-{{ current_user.classroom.char }}{% endblock %}
 
 {% block content %}
-<p style="color: white;">Ця сторінка ще в розробці.</p>
+<section class="student-class-card">
+    <h2>Мій клас</h2>
+    <p>Клас {{ current_user.classroom.number }}-{{ current_user.classroom.char }}</p>
+    <a id="joinClassCall" class="student-call-link {% if not active_call %}is-hidden{% endif %}" href="/classrooms/calls/{{ current_user.my_class_id }}">Приєднатися до дзвінка</a>
+    <p id="callAvailability" class="call-availability">{% if active_call %}Учитель розпочав дзвінок{% else %}Зараз немає активних дзвінків{% endif %}</p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const classCallId = {{ current_user.my_class_id }};
+const classCallButton = document.getElementById("joinClassCall");
+const classCallStatus = document.getElementById("callAvailability");
+async function updateClassCall() {
+    try {
+        const response = await fetch(`/student/active-call/${classCallId}`);
+        const data = await response.json();
+        classCallButton.classList.toggle("is-hidden", !data.active);
+        classCallStatus.textContent = data.active ? "Учитель розпочав дзвінок" : "Зараз немає активних дзвінків";
+    } catch {}
+}
+updateClassCall();
+setInterval(updateClassCall, 5000);
+</script>
 {% endblock %}

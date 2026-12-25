@@ -1,3 +1,11 @@
+body {
+    background-color: #2b2b2b;
+}
+.unsel, img {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+}
 .profile-header {
     display: flex;
     align-items: center;
@@ -17,5 +25,199 @@
     flex-direction: column;
 }
 .nickname-container * {
-    color: #FFFFFF;
+    color: #ffffff;
+}
+.profile-page {
+    width: 100%;
+    max-width: 940px;
+    margin: 0 auto;
+}
+.profile-greeting {
+    height: 53px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.greeting-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.greeting-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 40px;
+    background: #434343;
+}
+.greeting-icon img {
+    width: 24px;
+    height: 24px;
+}
+.greeting-title h1 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 29px;
+}
+.points-badge {
+    height: 41px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: 40px;
+    background: #363636;
+}
+.points-badge img {
+    width: 19px;
+    height: 19px;
+}
+.points-badge span {
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+}
+.profile-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 20px;
+}
+.profile-card {
+    position: relative;
+    height: 143px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 32px 22px;
+    border-radius: 28px;
+    background: #333333;
+    overflow: hidden;
+}
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    flex: 0 0 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #444444;
+}
+.profile-avatar img {
+    width: 68px;
+    height: 70px;
+}
+.profile-name {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 1;
+}
+.profile-name h2 {
+    color: #fff;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 140%;
+}
+.profile-name p {
+    color: #b8b8b8;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 140%;
+}
+.profile-decoration {
+    position: absolute;
+    width: 228px;
+    height: 212px;
+    left: 690px;
+    top: -35px;
+    z-index: 2;
+}
+.profile-stats {
+    height: 90px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+.stat-card {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px;
+    border-radius: 28px;
+    background: #333333;
+}
+.stat-card h2 {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 140%;
+}
+.stat-value {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.stat-value strong {
+    color: #b8b8b8;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 140%;
+}
+.stat-value span {
+    color: #b8b8b8;
+    font-family: 'Instrument Sans', 'Inter', sans-serif;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 140%;
+}
+@media screen and (max-width: 980px) {
+    .profile-page {
+        max-width: none;
+    }
+}
+@media screen and (max-width: 600px) {
+    .profile-greeting {
+        height: auto;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .greeting-title {
+        gap: 10px;
+    }
+    .greeting-title h1 {
+        font-size: 18px;
+    }
+    .points-badge {
+        height: 36px;
+        padding: 8px 10px;
+    }
+    .points-badge span {
+        font-size: 14px;
+    }
+    .profile-card {
+        height: 130px;
+        gap: 18px;
+        padding: 20px;
+    }
+    .profile-avatar {
+        width: 82px;
+        height: 82px;
+        flex-basis: 82px;
+    }
+    .profile-name h2 {
+        font-size: 24px;
+    }
+    .profile-decoration {
+        right: -70px;
+        opacity: 0.7;
+    }
+    .profile-stats {
+        height: auto;
+        grid-template-columns: 1fr;
+    }
 }
