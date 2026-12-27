@@ -76,7 +76,7 @@ main {
     flex-direction: column;
 
     background-color: #383838;
-    border-radius: 10px;
+    border-radius: 18px;
     width: 20%;
     min-height: 60vh;
     max-height: 87vh;
@@ -171,7 +171,7 @@ main{
     gap: 15px;
     
     background-color: #383838;
-    border-radius: 10px;
+    border-radius: 18px;
 }
 
 .main-create-block h1{
@@ -186,24 +186,17 @@ main{
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px 15px 20px 15px;
-    gap: 10px;
-    
-
+    padding: 20px;
+    gap: 14px;
     background-color: #2C2C2C;
-    
-    
+    border-radius: 18px;
 }
-
-
-
-
 
 .input-question{
     width: 100%;
     height: 100%;
     border: solid white 1px;
-    border-radius: 5px;
+    border-radius: 10px;
     text-align: center;
     align-content: center;
 
@@ -232,7 +225,6 @@ main{
 
 }
 
-
 .answers-block textarea{
     width: 100%;
     height: 100%;
@@ -241,7 +233,7 @@ main{
     align-content: center;
     font-size: clamp(10px, 0.9vw, 60px);
     color: white;
-    border-radius: 5px;
+    border-radius: 14px;
     resize: none;
    
 }
@@ -302,7 +294,7 @@ form {
     padding: 30px 20px 30px 20px;
     gap: 15px;
     background-color: #383838;
-    border-radius: 10px;
+    border-radius: 18px;
 }
 
 .welcome-create-text{
@@ -544,10 +536,10 @@ textarea:focus, input:focus{
     flex-direction: column;
     align-items: center;
     width: 345px;
-    padding: 20px 10px;
+    padding: 26px;
     gap: 10px;
     background-color: #414141;
-    border-radius: 10px;
+    border-radius: 22px;
     position: absolute;
     left: 50%;
     top: 50%;
@@ -560,6 +552,7 @@ textarea:focus, input:focus{
     color: white;
     font-weight: 500;
     text-align: center;
+    margin-bottom: 14px;
 }
 
 .uploadLabel {
@@ -569,7 +562,7 @@ textarea:focus, input:focus{
     width: 100%;
     height: 115px;
     border: 2px dashed white;
-    border-radius: 10px;
+    border-radius: 16px;
     cursor: pointer;
     gap: 5px;
     overflow: hidden;
@@ -625,6 +618,7 @@ hr {
 }
 
 .form-inputs input, textarea {
+    font-size: 16px;
     padding: 10px;
     background-color: #393939;
     border: none;
@@ -660,7 +654,7 @@ hr {
     height: 100%;
     backdrop-filter: blur(5px);
     z-index: 10;
-    background: rgba(0, 0, 0, 0.25);
+    background: rgba(0, 0, 0, 0.4);
     backdrop-filter: blur(2.5px);
 
 }
@@ -687,7 +681,8 @@ hr {
     border: none;
     font-size: 16px;
     color: white;
-    border-radius: 5px;
+    border-radius: 12px;
+    margin-top: 12px;
     cursor: pointer;
     transition: all 0.3s ease-in-out;
 }
@@ -747,11 +742,113 @@ hr {
     width: 30px;
     height: 30px;
     background-color: #6d6d6d;
-    border-radius: 5px;
+    border-radius: 8px;
     display: flex;
     justify-items: center;
     padding: 4px;
     cursor: pointer;
+}
+.ai-question-control {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 35px;
+    left: 68px;
+    z-index: 2;
+    gap: 6px;
+}
+.ai-question-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #6d6d6d;
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    padding: 4px;
+    border: none;
+    border-radius: 8px;
+    transition: background-color 0.2s ease-in-out;
+    cursor: pointer;
+}
+.ai-question-btn:hover {
+    background-color: #7d38cc5d;
+}
+.ai-question-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+.ai-question-btn img {
+    width: 100%;
+    height: 100%;
+}
+.ai-question-btn.loading img {
+    animation: aiPulse 0.9s ease-in-out infinite;
+}
+.ai-question-panel {
+    opacity: 0;
+    visibility: hidden;
+    display: flex;
+    align-items: center;
+    background-color: #383838;
+    width: 0;
+    height: 30px;
+    padding: 0;
+    border: 1px solid #B26FFF;
+    border-radius: 5px;
+    transform: translateX(-6px);
+    transition: width 0.25s ease, opacity 0.2s ease, transform 0.25s ease, padding 0.2s ease;
+    overflow: hidden;
+    gap: 4px;
+}
+.ai-question-panel.open {
+    opacity: 1;
+    visibility: visible;
+    width: 240px;
+    padding: 0 4px 0 8px;
+    transform: translateX(0);
+}
+.ai-topic-input {
+    font-family: Inter;
+    font-size: 13px;
+    color: white;
+    background: none;
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+}
+.ai-topic-submit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    background-color: #9C47FF;
+    min-width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+.ai-topic-submit:hover {
+    background-color: #7d38cc;
+}
+.ai-topic-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+@keyframes aiPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.4;
+        transform: scale(0.85);
+    }
 }
 #Delete {
     background: none;

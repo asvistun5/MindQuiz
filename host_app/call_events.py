@@ -60,13 +60,6 @@ def join_call(data):
     sid = flask.request.sid
     room = f"call_{classroom_id}"
     members = call_members.setdefault(classroom_id, {})
-    previous_sessions = [
-        peer_id for peer_id, member in members.items()
-        if member.get("role") == identity["role"] and member.get("user_id") == identity["user_id"]
-    ]
-    for peer_id in previous_sessions:
-        members.pop(peer_id, None)
-        socketio.emit("call_peer_left", {"id": peer_id}, room=room)
     peers = [{"id": peer_id, **member} for peer_id, member in members.items()]
     members[sid] = identity
     join_room(room)

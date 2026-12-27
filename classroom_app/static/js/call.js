@@ -1,9 +1,8 @@
 const callPage = document.getElementById("callPage");
-document.documentElement.lang = "uk";
 const classroomId = Number(callPage.dataset.classroomId);
 const role = callPage.dataset.role;
 const socket = io();
-const iceServers = [{ urls: "stun:stun.l.google.com:19302" }];
+const iceServers = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302", "stun:stun2.l.google.com:19302"] }];
 if (callPage.dataset.turnUrl) {
     iceServers.push({
         urls: callPage.dataset.turnUrl,
@@ -70,7 +69,7 @@ updateParticipants();
 
 function createPeer(peerId, name) {
     if (peers.has(peerId)) return peers.get(peerId);
-    const connection = new RTCPeerConnection({ iceServers });
+    const connection = new RTCPeerConnection({ iceServers, iceCandidatePoolSize: 10 });
     peers.set(peerId, connection);
     names.set(peerId, name || "Учасник");
     updateParticipants();
@@ -102,9 +101,17 @@ function createPeer(peerId, name) {
             mic.innerHTML = '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg>';
             tile.append(video, placeholder, label, mic);
             remoteVideos.append(tile);
-            video.srcObject = event.streams[0];
-            tile.classList.add("has-video");
         }
+        const video = tile.querySelector("video");
+        const stream = event.streams[0] || video.srcObject || new MediaStream();
+        if (!event.streams[0] && !stream.getTracks().includes(event.track)) stream.addTrack(event.track);
+        video.srcObject = stream;
+        const updateVideoState = () => tile.classList.toggle("has-video", stream.getVideoTracks().some(track => track.readyState === "live" && !track.muted));
+        event.track.onunmute = updateVideoState;
+        event.track.onmute = updateVideoState;
+        event.track.onended = updateVideoState;
+        updateVideoState();
+        video.play().catch(() => {});
     };
     connection.onconnectionstatechange = () => {
         if (connection.connectionState === "disconnected") {
@@ -149,7 +156,20 @@ async function startMedia() {
                     return await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
                 } catch {
                     notice.textContent = "Немає доступу до камери або мікрофона. Дозвольте доступ у браузері та оновіть сторінку.";
-                    return new MediaStream();
+                    try {
+                        const videoOnly = await navigator.mediaDevices.getUserMedia({ audio: false, video: true });
+                        notice.textContent = "Мікрофон недоступний. Ви можете продовжити з камерою.";
+                        return videoOnly;
+                    } catch {
+                        try {
+                            const audioOnly = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+                            notice.textContent = "Камера недоступна. Ви можете продовжити з мікрофоном.";
+                            return audioOnly;
+                        } catch {
+                            notice.textContent = "Немає доступу до камери та мікрофона. Дозвольте доступ у браузері та оновіть сторінку.";
+                            return new MediaStream();
+                        }
+                    }
                 }
             })();
         }
@@ -185,7 +205,9 @@ socket.on("disconnect", () => {
 socket.on("call_joined", async data => {
     statusText.textContent = "Ви під’єдналися до дзвінка";
     callLiveLabel.textContent = "Триває";
-    for (const peer of data.peers) await sendOffer(peer.id, peer.name);
+    for (const peer of data.peers || []) names.set(peer.id, peer.name);
+    updateParticipants();
+    for (const peer of data.peers || []) await sendOffer(peer.id, peer.name);
 });
 socket.on("call_peer_joined", data => {
     names.set(data.id, data.name);

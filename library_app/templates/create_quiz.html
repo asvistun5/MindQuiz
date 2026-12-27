@@ -95,6 +95,22 @@
                     <label for="imageQuestion" class="label-for-image">
                         <img src="{{ url_for('library_app.static', filename='images/upload.svg') }}" id="imageBtn">
                     </label>
+                    <div class="ai-question-control" id="aiQuestionControl">
+                        <button
+                            type="button"
+                            class="ai-question-btn"
+                            id="aiQuestionBtn"
+                            title="Згенерувати питання з ШІ"
+                            data-type="{{ edit_question.type|replace(' ', '_') }}"
+                            data-quiz-name="{{ quiz.name }}"
+                        >
+                            <img src="{{ url_for('library_app.static', filename='images/ai.svg') }}" alt="">
+                        </button>
+                        <div class="ai-question-panel" id="aiQuestionPanel">
+                            <input type="text" class="ai-topic-input" id="aiTopicInput" placeholder="Введіть тему питання..." autocomplete="off">
+                            <button type="button" class="ai-topic-submit" id="aiTopicSubmit">→</button>
+                        </div>
+                    </div>
 
                     <input 
                         type="file" 
@@ -248,6 +264,22 @@
                     <label for="imageQuestion" class="label-for-image">
                         <img src="{{ url_for('library_app.static', filename='images/upload.svg') }}" id="imageBtn">
                     </label>
+                    <div class="ai-question-control" id="aiQuestionControl">
+                        <button
+                            type="button"
+                            class="ai-question-btn"
+                            id="aiQuestionBtn"
+                            title="Згенерувати питання з ШІ"
+                            data-type="{{ question|lower|replace(' ', '_') }}"
+                            data-quiz-name="{{ quiz.name }}"
+                        >
+                            <img src="{{ url_for('library_app.static', filename='images/ai.svg') }}" alt="">
+                        </button>
+                        <div class="ai-question-panel" id="aiQuestionPanel">
+                            <input type="text" class="ai-topic-input" id="aiTopicInput" placeholder="Введіть тему питання..." autocomplete="off">
+                            <button type="button" class="ai-topic-submit" id="aiTopicSubmit">→</button>
+                        </div>
+                    </div>
                     <input type="file" name="image" id="imageQuestion" accept="image/*" style="display: none;">
                     <div class="answers-block">
                         {% if question == "One answer" %}
@@ -377,6 +409,7 @@
         <script src="{{ url_for('library_app.static',filename= 'js/uploadImageQ.js') }}"></script>
         <script src="{{ url_for('library_app.static', filename='js/editQuestion.js') }}"></script>
         <script src="{{ url_for('library_app.static', filename='js/searchCreateQuiz.js') }}"></script>
+        <script src="{{ url_for('library_app.static', filename='js/generateQuestion.js') }}"></script>
         <script src="{{ url_for('static', filename='js/language.js') }}"></script>
     </body>
 </html>

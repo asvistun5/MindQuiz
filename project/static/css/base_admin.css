@@ -33,6 +33,11 @@ body {
     left: 260px;
     top: 60px;
 }
+.unsel {
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-user-select: none;
+}
 aside {
     position: fixed;
     left: 0;

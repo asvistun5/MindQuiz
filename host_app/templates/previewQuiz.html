@@ -56,7 +56,7 @@
                     {% if question.public_id_img != None %}
                         <img src="{{ question.image }}" alt="">
                     {% else %}
-                        <img src="{{ url_for('library_app.static', filename= 'images/' + question.image) }}">
+                        <img src="{{ question.image }}">
                     {% endif %}
                 {% endif %}
                 <h2>Запитання {{ loop.index }}: {{ question.name }}</h2>

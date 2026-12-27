@@ -54,13 +54,26 @@
 	outline-color: #782cce;
 }
 .search form input {
-	height: 100%;
-	width: 450px;
-	border: none;
-	padding-left: 5px;
 	font-family: "Inter";
 	font-size: 16px;
+	width: 450px;
+	height: 100%;
+	padding-left: 5px;
+	border: none;
 	outline: none;
+}
+.search form select {
+	font-family: "Inter";
+	font-size: 14px;
+	font-weight: 500;
+	color: #252525;
+	background-color: transparent;
+	height: 28px;
+	padding: 0 8px 0 12px;
+	border: none;
+	border-left: 2px solid #ddd;
+	outline: none;
+	cursor: pointer;
 }
 .search form button {
 	background: none;
@@ -71,10 +84,14 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	background-color: #782cce;
 	min-width: 34px;
 	height: 34px;
 	border-radius: 50%;
-	background-color: #782cce;
+}
+.search form button[type="submit"]:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
 }
 .active-quizes {
 	width: 100%;
@@ -189,4 +206,90 @@
 
 .btn-page:hover {
     background-color: #ddd;
+}
+.ai-status {
+	opacity: 0.85;
+	font-family: "Inter";
+	font-size: 16px;
+	font-weight: 500;
+	color: white;
+}
+.ai-status.error {
+	opacity: 1;
+	color: #ff6b6b;
+}
+.question-card {
+	display: flex;
+	flex-direction: column;
+	justify-content: start;
+	align-items: stretch;
+	background-color: #3e3e3e;
+	width: 340px;
+	padding: 18px;
+	border-radius: 26px;
+	box-shadow:
+		0 1px 2px rgba(0, 0, 0, 0.07),
+		0 2px 4px rgba(0, 0, 0, 0.07),
+		0 4px 8px rgba(0, 0, 0, 0.07),
+		0 8px 16px rgba(0, 0, 0, 0.07);
+	animation: 0.4s fadeIn ease-in-out;
+	gap: 12px;
+}
+.question-card h3 {
+	font-family: "Inter";
+	font-weight: 600;
+	color: white;
+	margin-bottom: 8px;
+}
+.question-options {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.question-option {
+	font-family: "Inter";
+	font-size: 15px;
+	color: #8b8c91;
+	background-color: #252525;
+	padding: 8px 12px;
+	border: 1px solid #252525;
+	border-radius: 14px;
+}
+.question-option.correct {
+	color: white;
+	background-color: #04c184;
+	border-color: #04c184;
+}
+.ai-actions {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding-bottom: 50px;
+	gap: 12px;
+}
+.btn-edit-quiz,
+.btn-generate-ai {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	font-family: "Inter";
+	font-size: 16px;
+	font-weight: 600;
+	color: white;
+	background-color: #04c184;
+	padding: 12px 28px;
+	border: none;
+	border-radius: 10px;
+	transition: background-color 0.2s ease-in-out;
+	cursor: pointer;
+}
+.btn-edit-quiz:hover,
+.btn-generate-ai:hover {
+	background-color: #04a874;
+}
+
+@media (max-width: 768px) {
+	#searchInput {
+		width: 138px;
+	}
 }

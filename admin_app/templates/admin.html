@@ -21,7 +21,16 @@
     <form class="search-line ripple" id="searchForm" method="POST">
         <img src="{{ url_for('admin_app.static', filename= 'images/search.svg') }}">
         <input type="text" id="searchInput" name="search" placeholder="Знайдіть тему або створіть з ШІ..." autocomplete="off">
-        <button type="submit">
+        <select id="questionCount" name="questions" aria-label="Кількість питань">
+            <option value="5">5 питань</option>
+            <option value="8">8 питань</option>
+            <option value="10" selected>10 питань</option>
+            <option value="12">12 питань</option>
+            <option value="15">15 питань</option>
+            <option value="20">20 питань</option>
+            <option value="30">30 питань</option>
+        </select>
+        <button type="submit" id="searchSubmit">
             <img src="{{ url_for('admin_app.static', filename= 'images/send.svg') }}">
         </button>
     </form>  

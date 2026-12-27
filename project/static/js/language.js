@@ -281,6 +281,7 @@ const translations = {
     '60с': '60 sec',
     'Щоб закрити вікно натисніть на фон': 'Click the background to close this window',
     'запитань': 'questions',
+    'питань': 'questions',
     'неправильних': 'incorrect',
     'правильних': 'correct',
     'пропущено': 'skipped',
@@ -357,7 +358,8 @@ const translatePage = language => {
 }
 
 const mountLanguagePicker = () => {
-    if (document.querySelector('.language-picker') || document.body.hasAttribute('data-no-language-picker')) return
+    const hiddenPaths = ['/student', '/student/', '/student/me', '/student/me/', '/student/my-classroom', '/student/statistic', '/execution', '/execution/']
+    if (document.querySelector('.language-picker') || document.body.hasAttribute('data-no-language-picker') || hiddenPaths.includes(location.pathname) || location.pathname.startsWith('/classrooms/calls/')) return
     const picker = document.createElement('div')
     const links = document.querySelector('.links')
     const adminFooter = document.querySelector('#asideCreate')?.closest('#aside')?.querySelector('.bottom-aside')

@@ -1,12 +1,38 @@
 import cloudinary
 import cloudinary.uploader
-import time, flask, flask_login, os
+import json, re, time, flask, flask_login, os
+from pathlib import Path
+from uuid import uuid4
 
 from sqlalchemy import desc, or_
 from project.decorators import login_required, teacher_required
 from .models import Quiz, Question
 from project import DATABASE
 from werkzeug.utils import secure_filename
+
+def store_image(image, folder, local_url=False):
+    config = cloudinary.config()
+    if all((config.cloud_name, config.api_key, config.api_secret)):
+        result = cloudinary.uploader.upload(image)
+        return result.get('secure_url'), result.get('public_id')
+    filename = secure_filename(image.filename)
+    filename = f"{uuid4().hex}{Path(filename).suffix}"
+    relative_path = f"images/{folder}/{filename}"
+    destination = Path(__file__).resolve().parent / 'static' / relative_path
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    image.save(destination)
+    return (f"/library/{relative_path}" if local_url else relative_path), None
+
+def delete_image(image, public_id=None):
+    if public_id:
+        cloudinary.uploader.destroy(public_id)
+        return
+    if image:
+        relative_path = image.removeprefix('/library/')
+        if relative_path not in ('images/quizes/default.svg',) and relative_path.startswith(('images/quizes/', 'images/questions/')):
+            path = Path(__file__).resolve().parent / 'static' / relative_path
+            if path.is_file():
+                path.unlink()
 
 @login_required
 @teacher_required
@@ -84,12 +110,9 @@ def render_create_quiz():
                 quiz.description = flask.request.form['Description-Quiz']
                 quiz.is_draft = False
                 quiz_image = flask.request.files['image']
-                if quiz_image:
-                    upload_result = cloudinary.uploader.upload(quiz_image)
-                    public_id = upload_result.get('public_id')
-                    secure_url = upload_result.get('secure_url')
-                    quiz.image = secure_url
-                    quiz.public_id_img = public_id
+                if quiz_image and quiz_image.filename:
+                    delete_image(quiz.image, quiz.public_id_img)
+                    quiz.image, quiz.public_id_img = store_image(quiz_image, 'quizes')
                 else:
                     quiz.image = f"/images/quizes/default.svg"
                 flask_login.current_user.draft = None 
@@ -140,24 +163,21 @@ def render_create_quiz():
 
             image_action = flask.request.form.get('image_action')
             if image_action == "delete":
-                if edit_question.public_id_img:
-                    try:
-                        cloudinary.uploader.destroy(edit_question.public_id_img)
-                    except:
-                        pass
+                try:
+                    delete_image(edit_question.image, edit_question.public_id_img)
+                except Exception:
+                    pass
                 edit_question.image = None
                 edit_question.public_id_img = None
 
             if 'image' in flask.request.files:
                 q_image = flask.request.files['image']
                 if q_image and q_image.filename != '':
-                    if edit_question.public_id_img:
-                        try: cloudinary.uploader.destroy(edit_question.public_id_img)
-                        except: pass
-                    
-                    upload_result = cloudinary.uploader.upload(q_image)
-                    edit_question.image = upload_result.get('secure_url')
-                    edit_question.public_id_img = upload_result.get('public_id')
+                    try:
+                        delete_image(edit_question.image, edit_question.public_id_img)
+                    except Exception:
+                        pass
+                    edit_question.image, edit_question.public_id_img = store_image(q_image, 'questions', True)
 
             try:
                 DATABASE.session.commit()
@@ -215,9 +235,7 @@ def render_create_quiz():
 
             q_image = flask.request.files.get('image')
             if q_image and q_image.filename != '':
-                upload_result = cloudinary.uploader.upload(q_image)
-                question.image = upload_result.get('secure_url')
-                question.public_id_img = upload_result.get('public_id')
+                question.image, question.public_id_img = store_image(q_image, 'questions', True)
 
             try:
                 DATABASE.session.add(question)
@@ -312,3 +330,80 @@ def import_quiz_questions(quiz_id):
     except Exception:
         DATABASE.session.rollback()
         return flask.jsonify({'error': 'Could not import quiz questions'}), 500
+
+@login_required
+@teacher_required
+def generate_question():
+    from admin_app.views import client
+
+    data = flask.request.get_json(silent=True) or {}
+    topic = (data.get("topic") or "").strip()
+    q_type = (data.get("type") or "one_answer").strip()
+
+    if not topic:
+        return flask.jsonify({"success": False, "error": "Введіть тему питання."}), 400
+    if q_type not in ("one_answer", "multiple_answers", "enter_answer"):
+        return flask.jsonify({"success": False, "error": "Невідомий тип питання."}), 400
+
+    formats = {
+        "one_answer": (
+            '{"question": "текст питання", "options": ["варіант 1", "варіант 2", "варіант 3", "варіант 4"], "correct": 1} '
+            "де correct — одне ціле число від 1 до 4."
+        ),
+        "multiple_answers": (
+            '{"question": "текст питання", "options": ["варіант 1", "варіант 2", "варіант 3", "варіант 4"], "correct": [1, 3]} '
+            "де correct — масив із 2–3 правильних номерів від 1 до 4."
+        ),
+        "enter_answer": (
+            '{"question": "текст питання", "answer": "коротка точна відповідь"} '
+            "де answer — коротка правильна відповідь (1–3 слова)."
+        ),
+    }
+
+    prompt = (
+        f"Ти — генератор одного тестового питання українською мовою на тему: {topic}. "
+        f"Поверни РІВНО один JSON-об'єкт без markdown і зайвого тексту у форматі: {formats[q_type]}"
+    )
+
+    try:
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt
+        )
+        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", (response.text or "").strip())
+        item = json.loads(raw)
+        if not isinstance(item, dict):
+            raise ValueError("Invalid JSON")
+
+        q_text = str(item.get("question", "")).strip()[:255]
+        if not q_text:
+            raise ValueError("Empty question")
+
+        if q_type == "enter_answer":
+            answer = str(item.get("answer", "")).strip()[:150]
+            if not answer:
+                raise ValueError("Empty answer")
+            result = {"question": q_text, "answer": answer}
+        else:
+            options = item.get("options")
+            if not isinstance(options, list) or len(options) != 4:
+                raise ValueError("Invalid options")
+            opts = [str(o).strip()[:150] for o in options]
+            if any(not o for o in opts):
+                raise ValueError("Empty option")
+            correct = item.get("correct")
+            if q_type == "one_answer":
+                correct_val = int(correct)
+                if correct_val not in (1, 2, 3, 4):
+                    raise ValueError("Invalid correct")
+            else:
+                if not isinstance(correct, list):
+                    raise ValueError("Invalid correct list")
+                correct_val = sorted({int(c) for c in correct if int(c) in (1, 2, 3, 4)})
+                if not correct_val:
+                    raise ValueError("Empty correct list")
+            result = {"question": q_text, "options": opts, "correct": correct_val}
+
+        return flask.jsonify({"success": True, "type": q_type, "data": result})
+    except Exception:
+        return flask.jsonify({"success": False, "error": "Не вдалося згенерувати питання. Спробуйте ще раз."}), 500

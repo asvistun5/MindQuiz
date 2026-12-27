@@ -5,6 +5,7 @@ let searchTimer;
 
 function addTextElement(parent, tag, text, className) {
     const element = document.createElement(tag);
+    element.style.color = 'white';
     element.textContent = text;
     if (className) element.className = className;
     parent.appendChild(element);

@@ -8,7 +8,7 @@
         <link rel="stylesheet" href="{{ url_for('static', filename='css/language.css') }}" />
 
     </head>
-    <body>
+    <body data-no-language-picker>
         {% if question.type != "enter answer" %}
             <main>
         {% else %}
@@ -16,7 +16,7 @@
         {% endif %}
             <div class="question-div">
                 {% if question.image %}
-                    <img src="{{ url_for('library_app.static', filename=question.image) }}">
+                    <img src="{{ question.image }}">
                 {% endif %}
                 <p>{{ question.name }}</p>
             </div>

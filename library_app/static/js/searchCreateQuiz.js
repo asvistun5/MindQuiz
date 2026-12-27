@@ -6,6 +6,7 @@ let createSearchTimer;
 function showSearchMessage(message) {
     createSearchResults.replaceChildren();
     const text = document.createElement('p');
+    text.style.color = 'white';
     text.textContent = message;
     createSearchResults.appendChild(text);
 }

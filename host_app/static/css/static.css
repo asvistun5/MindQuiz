@@ -12,11 +12,11 @@
     gap: 10px;
     align-items: start;
 }
-.text {
+.info-quiz .text {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 187.5px;
+    height: 188px;
 }
 .buttons {
     display: flex;

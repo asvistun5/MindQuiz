@@ -53,6 +53,11 @@ admin_app.admin_app.add_url_rule(
     methods= ["POST"]
 )
 admin_app.admin_app.add_url_rule(
+    rule= '/edit-quiz/<int:quiz_id>/',
+    view_func= admin_app.edit_generated_quiz,
+    methods= ["GET"]
+)
+admin_app.admin_app.add_url_rule(
     rule= '/search-quizes/',
     view_func= admin_app.search,
     methods= ["POST"]
@@ -86,6 +91,12 @@ library_app.library_app.add_url_rule(
 library_app.library_app.add_url_rule(
     rule= '/import-quiz/<int:quiz_id>/',
     view_func= library_app.import_quiz_questions,
+    methods= ["POST"]
+)
+
+library_app.library_app.add_url_rule(
+    rule= '/generate-question/',
+    view_func= library_app.generate_question,
     methods= ["POST"]
 )
 
